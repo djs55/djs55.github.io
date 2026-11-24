@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Sandboxes in space - Dave Scott</title>
+    <meta name="description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space!)">
+    <meta name="author" content="Dave Scott">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://dave.recoil.org/blogs/sandboxes-in-space.html">
+    <meta property="og:title" content="Sandboxes in space">
+    <meta property="og:description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space!)">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://dave.recoil.org/blogs/sandboxes-in-space.html">
+    <meta name="twitter:title" content="Sandboxes in space">
+    <meta name="twitter:description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space)">
+
+    <link rel="icon" href="/favicon.ico">
+    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+
+    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
+    <link rel="stylesheet" href="/theme.css" />
+    <script src="/theme.js"></script>
+  </head>
+
+  <body class="terminal">
+
+    <div class="container">
+      <div class="terminal-nav">
+        <header class="terminal-logo">
+          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
+        </header>
+      <nav class="terminal-menu">
+        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
+          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
+          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
+          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
+          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container">
+      <h1>Sandboxes in space</h1>
+      <p>
+Chris Hadfield: “The dinosaurs are extinct because they didn’t have a space programme”
+      </p>
+       <p> In 2022, 
+        NASA's Planetary
+        Defense Coordination Office successfully struck the asteroid Dimorphos with
+        <a href="https://science.nasa.gov/planetary-defense-dart/">DART</a>,
+        which (probably) changed its orbit (slightly).
+        </p>
+       <p> Did you know that the NASA team used Docker to automate their
+           spacecraft software tests?
+(See the
+        <a href="https://www.docker.com/blog/cool-hacks-spotlight-dart/">2018 Cool Hacks talk at DockerCon</a>)
+       </p>
+      <p>Well, we're back! ESA sent Hera to see what happened to Dimorphos.
+        ESA is sharing the
+        <a href="https://www.esa.int/media/about-us/directorates/operations/join-us-live-for-the-first-images-of-asteroid-dimorphos">first
+        close-up images</a> on 25 November.</p>
+
+      <!-- After the 25 November release, add a sentence about what the images show and link to ESA's results. -->
+
+      <p>What I hadn't realised is that, once Hera is done surveying the damage,
+        ESA is going to let people
+        <a href="https://www.esa.int/articles/your-chance-to-run-software-in-deep-space-on-esa-s-asteroid-mission">run
+        software in a sandbox on the spacecraft</a>, alongside the flight software.
+        Unfortunately, <a href="https://ideas.esa.int/core/servlet/hype/IMT?documentId=76590fb19b5e6424d8862a329c2884b1&amp;documentTableId=8527279057944083272&amp;templateName=&amp;userAction=Browse">applications
+        are closed</a>, and I suspect the ping time would put me off using it
+        for much. Still, being able to try something out without getting in the
+        way of the software that's doing the actual flying seems like a pretty
+        good advert for <a href="/docker-has-always-used-microvms/">sandboxes</a>.</p>
+
+      <p><a href="https://gazagnaire.org/">Thomas Gazagnaire</a> reckons you need three things to run someone else's
+        code in orbit.</p>
+      <ul>
+        <li>Hardware-enforced isolation from the flight software.</li>
+        <li>Signed updates that can pick up where they left off between ground contacts.</li>
+        <li>Limits on how much CPU, memory, storage and bandwidth each experiment can use.</li>
+      </ul>
+      <p>Cloud computing and avionics already have
+        many of the pieces. The trick is making them fit a satellite's tight
+        budgets for power, cooling and communications. See his post
+        <a href="https://gazagnaire.org/blog/2026-02-25-satellite-software.html">Is Running Untrusted Code on a Satellite a Good Idea?</a></p>
+
+      <p>Thomas's list sounded familiar.</p>
+      <ul>
+        <li>On my laptop, <a href="https://docs.docker.com/ai/sandboxes/security/isolation/">Docker Sandboxes</a>
+          give each agent its own microVM.</li>
+        <li>A signed OCI image digest could tell a spacecraft exactly which update it was meant to run.</li>
+        <li>A VMM could put a ceiling on what the experiment gets to use.</li>
+      </ul>
+
+      <p>So... Docker Sandboxes in space anyone?</p>
+    </div>
+  </body>
+</html>
