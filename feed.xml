@@ -8,6 +8,14 @@
     <atom:link href="https://dave.recoil.org/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
+      <title>Sandboxes in space</title>
+      <link>https://dave.recoil.org/blogs/sandboxes-in-space.html</link>
+      <guid>https://dave.recoil.org/blogs/sandboxes-in-space.html</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      <description>ESA’s Hera spacecraft is investigating an asteroid impact and will host a software sandbox in deep space.</description>
+    </item>
+
+    <item>
       <title>Docker has always used microVMs</title>
       <link>https://dave.recoil.org/docker-has-always-used-microvms/</link>
       <guid>https://dave.recoil.org/docker-has-always-used-microvms/</guid>
