@@ -15,7 +15,13 @@
     <meta property="og:description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space!)">
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://dave.recoil.org/blogs/sandboxes-in-space-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sandboxes in space. Hera image of Dimorphos and Didymos against black space. ©ESA.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dave.recoil.org/blogs/sandboxes-in-space-card.jpg">
+    <meta name="twitter:image:alt" content="Sandboxes in space. Hera image of Dimorphos and Didymos against black space. ©ESA.">
     <meta name="twitter:url" content="https://dave.recoil.org/blogs/sandboxes-in-space.html">
     <meta name="twitter:title" content="Sandboxes in space">
     <meta name="twitter:description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space)">
@@ -66,7 +72,14 @@
         <a href="https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact">first
         close-up images</a> on 25 November showing the result. Not a complete write-off, the asteroid can still fly, but it'll need a bit of work done to fill in the impact crater.</p>
 
-      <!-- After the 25 November release, add a sentence about what the images show and link to ESA's results. -->
+      <figure style="max-width: 32rem; margin: 1.5rem auto;">
+        <img src="/blogs/hera-dimorphos-didymos.png" width="1020" height="1020"
+          style="display: block; width: 100%; height: auto;"
+          alt="The small moonlet Dimorphos above and to the left of the larger asteroid Didymos against black space.">
+        <figcaption>Dimorphos (upper left) and Didymos, seen by Hera. The DART
+          impact flattened one side of Dimorphos, leaving a stadium-sized crater.
+          <a href="https://www.esa.int/media/didymos-and-dimorphos-with-dart-impact-site-visible">©ESA</a></figcaption>
+      </figure>
 
       <p>As important as a planetary defense mission is, it's not the only interesting
          activity planned.
@@ -78,8 +91,8 @@
         unexpected.
       </p><p>
         Unfortunately, <a href="https://ideas.esa.int/core/servlet/hype/IMT?documentId=76590fb19b5e6424d8862a329c2884b1&amp;documentTableId=8527279057944083272&amp;templateName=&amp;userAction=Browse">applications
-        are closed</a> to submit code, and I suspect the ping time would put me off using it
-        for much. Still, being able to try something out without getting in the
+        are closed</a> to submit code. I suspect the ping time would put me off using it
+        for much anyway. Still, being able to try something out without getting in the
         way of the software that's doing the actual flying seems like a pretty
         good advert for the concept of <a href="https://docs.docker.com/ai/sandboxes/security/isolation/">sandboxes</a>.</p>
 
