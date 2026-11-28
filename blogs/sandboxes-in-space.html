@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Sandboxes in space - Dave Scott</title>
+    <meta name="description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space!)">
+    <meta name="author" content="Dave Scott">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://dave.recoil.org/blogs/sandboxes-in-space.html">
+    <meta property="og:title" content="Sandboxes in space">
+    <meta property="og:description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space!)">
+
+    <!-- Twitter -->
+    <meta property="og:image" content="https://dave.recoil.org/blogs/sandboxes-in-space-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sandboxes in space. Hera image of Dimorphos and Didymos against black space. ©ESA.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dave.recoil.org/blogs/sandboxes-in-space-card.jpg">
+    <meta name="twitter:image:alt" content="Sandboxes in space. Hera image of Dimorphos and Didymos against black space. ©ESA.">
+    <meta name="twitter:url" content="https://dave.recoil.org/blogs/sandboxes-in-space.html">
+    <meta name="twitter:title" content="Sandboxes in space">
+    <meta name="twitter:description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space)">
+
+    <link rel="icon" href="/favicon.ico">
+    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+
+    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
+    <link rel="stylesheet" href="/theme.css" />
+    <script src="/theme.js"></script>
+  </head>
+
+  <body class="terminal">
+
+    <div class="container">
+      <div class="terminal-nav">
+        <header class="terminal-logo">
+          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
+        </header>
+      <nav class="terminal-menu">
+        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
+          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
+          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
+          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
+          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container">
+      <h1>Sandboxes in space</h1>
+      <p><a href="https://www.sciencefocus.com/space/the-race-to-dodge-an-asteroid">Larry Niven once said</a>:</p>
+      <blockquote>
+        <p>“The dinosaurs are extinct because they didn’t have a space programme”</p>
+      </blockquote>
+
+      <p>In 2022, NASA's Planetary
+        Defense Coordination Office successfully struck the asteroid Dimorphos with
+        <a href="https://science.nasa.gov/planetary-defense-dart/">DART</a>,
+        which changed its orbit (slightly) around the larger &quot;parent&quot;
+        asteroid Didymos.<sup id="fnref1"><a href="#fn1" aria-label="Footnote 1">1</a></sup></p>
+
+      <p>Well, the humans are back! 
+<a href="https://www.esa.int/missions/about-us/directorates/operations/space-safety/hera">ESA sent Hera</a> (like a high-tech insurance loss adjuster) to see the damage to Dimorphos.
+        ESA shared the
+        <a href="https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact">first
+        close-up images</a> on 25 November showing the result. Not a complete write-off, the asteroid can still fly, but it'll need a bit of work done to fill in the impact crater.</p>
+
+      <figure style="max-width: 32rem; margin: 1.5rem auto;">
+        <img src="/blogs/hera-dimorphos-didymos.png" width="1020" height="1020"
+          style="display: block; width: 100%; height: auto;"
+          alt="The small moonlet Dimorphos above and to the left of the larger asteroid Didymos against black space.">
+        <figcaption>Dimorphos (upper left) and Didymos, seen by Hera. The DART
+          impact flattened one side of Dimorphos, leaving a stadium-sized crater.
+          <a href="https://www.esa.int/media/didymos-and-dimorphos-with-dart-impact-site-visible">©ESA</a></figcaption>
+      </figure>
+
+      <p>As important as a planetary defense mission is, it's not the only interesting
+         activity planned.
+         ESA will test a new capability by letting people
+        <a href="https://www.esa.int/articles/your-chance-to-run-software-in-deep-space-on-esa-s-asteroid-mission">run
+        software in a sandbox on the spacecraft</a>, alongside the flight software.
+        Normally people want to carefully vet and own all the code that runs on
+        their spacecraft, in case a poorly written or malicious payload does something
+        unexpected.
+      </p><p>
+        Unfortunately, <a href="https://ideas.esa.int/core/servlet/hype/IMT?documentId=76590fb19b5e6424d8862a329c2884b1&amp;documentTableId=8527279057944083272&amp;templateName=&amp;userAction=Browse">applications
+        are closed</a> to submit code. I suspect the ping time would put me off using it
+        for much anyway. Still, being able to try something out without getting in the
+        way of the software that's doing the actual flying seems like a pretty
+        good advert for the concept of <a href="https://docs.docker.com/ai/sandboxes/security/isolation/">sandboxes</a>.</p>
+
+      <p><a href="https://gazagnaire.org/">Thomas Gazagnaire</a> writes that you need three things to run someone else's
+        code in space.</p>
+      <ul>
+        <li>Hardware-enforced isolation from the flight software.</li>
+        <li>Signed updates in a standard format that can pick up where they left off between ground contacts.</li>
+        <li>Limits on how much CPU, memory, storage and bandwidth each experiment can use.</li>
+      </ul>
+      <p>
+        See his post
+        <a href="https://gazagnaire.org/blog/2026-02-25-satellite-software.html">Is Running Untrusted Code on a Satellite a Good Idea?</a></p>
+
+      <p>I notice that:</p>
+      <ul>
+        <li>on my laptop, <a href="https://docs.docker.com/ai/sandboxes/security/isolation/">Docker Sandboxes</a>  
+          give each agent its own <a href="/docker-has-always-used-microvms/">microVM</a>, isolated from each other and the host using hardware;</li>
+        <li>signed OCI image digests identify and authenticate the specific software to run; and</li>
+        <li>the VMM itself can limit I/O and impose quotas.</li>
+      </ul>
+
+      <p>So... Docker Sandboxes in space anyone?</p>
+
+      <hr>
+      <ol>
+        <li id="fn1">Did you know that the NASA team used Docker to automate their
+          spacecraft software tests? See the
+          <a href="https://www.docker.com/blog/cool-hacks-spotlight-dart/">2018 Cool Hacks talk at DockerCon</a>.
+          <a href="#fnref1" aria-label="Back to the text">&#8617;</a></li>
+      </ol>
+    </div>
+  </body>
+</html>
