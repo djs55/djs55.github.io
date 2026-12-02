@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>DockerVMM: even faster networking for containers - Dave Scott</title>
+    <meta name="description" content="How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.">
+    <meta name="author" content="Dave Scott">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://dave.recoil.org/blog/docker-networking-v4/">
+    <meta property="og:title" content="DockerVMM: even faster networking for containers">
+    <meta property="og:description" content="How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.">
+    <meta property="og:image" content="https://dave.recoil.org/blog/docker-networking-v4/iperf3.png">
+    <meta property="og:image:width" content="1467">
+    <meta property="og:image:height" content="665">
+    <meta property="og:image:alt" content="iperf3 benchmark to host.docker.internal showing 70 Gbit/s throughput.">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dave.recoil.org/blog/docker-networking-v4/iperf3.png">
+    <meta name="twitter:image:alt" content="iperf3 benchmark to host.docker.internal showing 70 Gbit/s throughput.">
+    <meta name="twitter:url" content="https://dave.recoil.org/blog/docker-networking-v4/">
+    <meta name="twitter:title" content="DockerVMM: even faster networking for containers">
+    <meta name="twitter:description" content="How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.">
+
+    <link rel="alternate" type="application/rss+xml" title="Dave Scott's Blog" href="/feed.xml">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+
+    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
+    <link rel="stylesheet" href="/theme.css" />
+    <script src="/theme.js"></script>
+  </head>
+
+  <body class="terminal">
+
+    <div class="container">
+      <div class="terminal-nav">
+        <header class="terminal-logo">
+          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
+        </header>
+      <nav class="terminal-menu">
+        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
+          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
+          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
+          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
+          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container">
+      <h1>DockerVMM: even faster networking for containers</h1>
+
+      <p>Docker VMM became generally available in Docker Desktop on 
+        <a href="https://www.docker.com/blog/announcing-docker-vmm-ga/">1 December 2026</a>. By building our own VMM (rather than using an off-the-shelf generic one) we have been able to optimize every aspect of it for running containers <b>and</b> untrusted AI agents.</p>
+
+      <p>I'm particularly pleased with the new network stack, which is now the fourth stack we've shipped. Check out
+        the single-stream throughput with iperf3.</p>
+
+      <img src="iperf3.png" alt="iperf3 host.docker.internal -R showing 70GBit/sec throughput">
+
+      <p>Docker Desktop is 10 years old this year. Let's look back to see how the networking has changed since the first release in 2016.</p>
+
+      <h2>networking v1: vmnet.framework (2016)</h2>
+
+      <p>The network stack has changed a lot since we first released the
+        <a href="https://web.archive.org/web/20191122200147/https://www.docker.com/blog/docker-for-mac-windows-beta/">Docker for Mac beta</a>.
+        Back then we used the Apple vmnet.framework. The VM would DHCP, get an IP on an internal <code>192.168.64.0/24</code>, then the traffic would be NATed by the host kernel. It worked well for many people (including us!)</p>
+
+      <figure style="max-width: 560px; margin: 1.5rem 0;">
+        <iframe title="Installing an early build of Docker for Mac in 2015" width="560" height="315"
+          src="https://crank.recoil.org/videos/embed/3re5G972kkqjzzujxHQ3E6"
+          style="display: block; max-width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+          loading="lazy" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+        <figcaption><a href="https://crank.recoil.org/videos/watch/13b7eed6-706d-4d1c-91cc-c5ef9681a9d9">Installing an early build of Docker for Mac (2015)</a></figcaption>
+      </figure>
+
+      <p>However a pattern of bug reports began to emerge.</p>
+
+      <p>The network was rock solid in uncomplicated networking environments: simple router / firewall, relatively unfiltered Internet and no VPN. However in more complicated environments (common in larger companies), it often wouldn't work at all. When we investigated we discovered hosts with firewall rules blocking the NATted traffic from the VM, and VPN clients refusing to route the container traffic. Frustrating for everyone involved.</p>
+
+      <p>We reasoned that the core problem was the traffic was being misclassified or misinterpreted as being from off-box, rather than from the Docker containers conceptually running inside the Docker application. It was unfortunate that the container traffic looked different to &quot;regular&quot; application traffic because it had been through the local NAT.</p>
+
+      <p>One fix we considered was to ask developers to open internal tickets with their networking teams saying, 'hi we really want to use Docker containers but the traffic is being misclassified by your firewall rules. The traffic is actually coming from the Docker app and the Docker containers are on the laptop! Could you unblock the traffic for us?". I would imagine some back-and-forth on the ticket would be required (at the time people would say, 'what is Docker?' not an issue today) and the resulting high friction would put a lot of people off. </p>
+
+<p>I decided to fix the problem once and for all by building a new network stack that made container traffic look local to firewalls and VPN clients. I got a few strange looks from across the office, but in a startup you can just fix things.</p>
+
+      <h2>networking v2: vpnkit</h2>
+
+      <p>Docker for Mac already contained a number of open-source components including</p>
+      <ul>
+        <li><a href="https://github.com/linuxkit/linuxkit">linuxkit</a>: an embedded Linux distro</li>
+        <li><a href="https://github.com/moby/hyperkit">hyperkit</a>: an embeddable VMM</li>
+        <li><a href="https://github.com/moby/datakit">datakit</a>: a configuration management system</li>
+      </ul>
+      <p>We followed the naming scheme and called the v2 network stack &quot;<a href="https://github.com/moby/vpnkit">vpnkit</a>&quot;, as it was a tool kit to help make your VPN software just work with Docker containers.</p>
+
+      <p>We used our mirage unikernel libraries
+        (<a href="https://github.com/mirage/mirage-tcpip">tcpip stack</a>,
+        <a href="https://github.com/mirage/ethernet">ethernet</a>,
+        <a href="https://github.com/mirage/ocaml-dns">DNS</a>, etc all
+        connected to hyperkit)
+        to terminate TCP flows and then re-originate them via socket connect/read/write from the host process.</p>
+
+      <p>The diagram below shows how vpnkit takes traffic from the VM and
+        opens a new connection from the host. vpnkit is labelled SLIRP, a nod
+        to the <a href="https://manpages.debian.org/testing/slirp/slirp.1.en.html">original Slirp</a>.
+        Back when Internet connections were hard to come by, Slirp let you
+        get online over SLIP (Serial Line Internet Protocol) through a shell
+        account on a remote machine that already had an Internet connection.</p>
+
+      <figure>
+        <img class="diagram" src="slirp.png" width="1800" height="1117"
+          style="max-width: 100%; height: auto;"
+          alt="How vpnkit forwards container traffic through host sockets so it can traverse the VPN.">
+      </figure>
+     <p>This solved the core problem by making the local container traffic look genuinely local.</p>
+      <p>Initially we were conservative and added a vpnkit on/off switch in the UI.
+        This was unsatisfying: when should the user turn the switch off? It felt like a setting 'network stack that works: yes/no' i.e. a pointless option.
+        A short time later we discovered a serious bug with the kernel implementation,
+        see
+        <a href="https://nvd.nist.gov/vuln/detail/cve-2016-4739">CVE-2016-4739</a>
+        (reported to Apple and quickly fixed
+        in
+        <a href="https://support.apple.com/en-us/103424">macOS Sierra 10.12</a>)
+        which gave us the nudge we needed to turn it on and remove the option.
+        A few small bug reports appeared but they were quickly patched and released.</p>
+
+      <p>Mac was now stable, but now we had a new OS to support: Windows.</p>
+
+      <p>Docker for Windows also shipped initially with kernel networking via the Hyper-V virtual switch, inheriting the same bugs as the early version of Docker for Mac.
+        In addition it suffered more bugs mostly during VM setup and tear down (i.e. application start and stop) which often had to be cleared by powershell hackery or sometimes even a full host reboot. The experience with vpnkit on Mac gave us the confidence to recompile the OCaml vpnkit for windows and then switch windows over. The error telemetry looked a lot healthier!</p>
+
+      <p>For more details on the v2 architecture, see
+        <a href="https://www.docker.com/blog/how-docker-desktop-networking-works-under-the-hood/">How Docker Desktop networking works under the hood</a>
+        on the Docker blog
+        or read
+        <a href="https://dl.acm.org/doi/10.1145/3747525">Functional Networking for Millions of Docker Desktops</a> experience report at ICFP.</p>
+
+      <h2>Software (still) needs humans</h2>
+
+      <p>Pre AI it was especially important to consider how familiar the specific humans are with the relevant languages and tooling. For example I knew a lot of unix patterns and pitfalls so was adept at sidestepping them. Windows was a new world and it's taken me a while to internalize named pipes, reparse points, paths with \?? and lots of other stuff.</p>
+
+      <p>As the OCaml team working on vpnkit slowly shrank (as people moved on to greater things) the 'bus factor' was always lurking in the back of my mind.
+        Various libraries that we needed to maintain also started to need a bit of an overhaul.</p>
+
+      <p>The I/O was optimised in Mirage for minimum (often zero) copies, which required referencing OS pages which could be 'granted' (and then 'ungranted') to device driver backend domains on Xen. We built a lot on top of these types. Later we realised that the per-packet overhead of the stack was limiting our throughput so we needed bigger packets (large MTU or TCP offloads) but buffers larger than a page needed changes to low-level types, and these changes would ripple upwards into all the related protocol libraries.</p>
+
+      <p>OCaml itself had some exciting features in the pipeline, in particular the better support for multi-core hardware was eagerly anticipated. The recently released effect system raised the possibility of writing 'direct style' code where most of our libraries used a "promises" / "lightweight threads" system which was syntactically intrusive, requiring us to write in a monadic style.</p>
+
+      <p>A lot of code maintenance was coming due, especially if we wanted to increase performance and to take advantage of the new language and runtime features.</p>
+
+      <p>Meanwhile the standard language at Docker had been Go ever since Solomon's big rewrite from python. We began (in the background) to seriously consider switching.
+        Guillaume Rose made a great prototype of a Go vpnkit using google's gvisor netstack which evolved into the third version of Docker Desktop's network stack.</p>
+
+      <h2>networking v3: gvisor</h2>
+
+      <p>Switching tcpip implementations gets easier with time. Also Google's version is high quality and we only found
+        <a href="https://github.com/gvisor/gvisor/issues/10243">one weird bug</a>
+        (reported, they dug into it and fixed it for us). There's now a community of gvisor netstack users now including
+        <a href="https://github.com/containers/gvisor-tap-vsock">gvisor-tap-vsock</a>
+        and
+        <a href="https://github.com/tailscale/tailscale">Tailscale</a>. I did cheat a bit and pinned our gvisor version to the one used by Tailscale for a long time, to benefit from their QA (thanks!)</p>
+
+        <p>The gvisor implementation was stable and fast, but could we do better? </p>
+
+      <h2>networking v4: this time with AI</h2>
+
+      <p>AI now allows us to be even more ambitious, to maintain more code with fewer people.
+        AI allows us to specialise our code much more to our specific use-cases, which include
+        both running developer containers and now also running untrusted AI agents
+(see <a href="https://www.docker.com/products/docker-sandboxes/">Docker Sandboxes</a>).
+        AI is also great at setting up and running experiments, measuring, profiling, and tweaking (just ask your agent to run an &quot;eval&quot;: they love doing that). 
+       </p>
+       <p>We 
+<a href="https://lnkd.in/p/eRmpsG5X">built our own VMM</a>
+ from the ground up, optimizing for
+       our specific use-cases (see the <a href="https://www.docker.com/blog/announcing-docker-vmm-ga/">performance measurements on the Docker Blog</a>)
+       Since the VMM was in rust, we took the opportunity to rewrite the network
+       stack in rust and link it directly into the VMM process, avoiding the need
+       to copy data to a separate gvisor process.
+       Docker Desktop has network filtering and proxying features
+       (<a href="https://docs.docker.com/desktop/enterprise/hardened-desktop/registry-access-management/">Registry Access Management</a>
+and
+<a href="https://docs.docker.com/desktop/enterprise/hardened-desktop/air-gapped-containers/">Air-gapped containers</a>
+) which we implemented in a SDN-like way by separating the control path
+(deciding what to do with each flow) from the data path (bulk forwarding data).</p>
+
+
+      <p>If you want to give Docker VMM and the new network stack a go,
+        <a href="https://www.docker.com/products/docker-desktop/">download Docker Desktop</a>, check in your settings that Docker VMM is enabled,
+        and try <code>apk add</code> or <code>apt-get install</code> some packages, or run an <code>iperf3 -s</code> server on
+        your host and connect to it from a container with <code>iperf3 -c host.docker.internal -R</code>.</p>
+
+    </div>
+  </body>
+</html>
