@@ -91,8 +91,13 @@ header [aria-current]{color:var(--blue)}
 .entry{display:grid;grid-template-columns:68px 1fr;gap:18px;padding:22px 0}
 .entry+.entry{border-top:1px solid var(--line)}
 .entry time{padding-top:5px}
-.entry h3 a{color:inherit}
-.entry h3 a:hover{color:var(--blue)}
+.entry h3 a,#writing .row span{
+  color:var(--blue);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.14em;
+}
+.entry h3 a:hover,#writing .row:hover span{text-decoration-thickness:2px}
 .entry h3 a[href^="https:"]:after{content:" ↗";font:16px system-ui;color:var(--blue)}
 .writing .entry p{font:18px/1.5 Georgia,serif;color:var(--ink)}
 .writing h2{font:18px monospace;color:var(--blue);margin:0}
