@@ -1,58 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>CLOS Network switching</title>
-    <meta name="description" content="CLOS Network switching">
-    <meta name="author" content="Dave Scott">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- Twitter/X Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="CLOS Network switching">
-    <meta name="twitter:description" content="CLOS Network switching with Sandy Fraser - exploring network switch designs">
-    <meta name="twitter:image" content="https://djs55.github.io/switch/switch-clos.png">
-    <meta name="twitter:creator" content="@mugofsoup">
-    
-    <!-- Open Graph (Facebook, LinkedIn) -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://djs55.github.io/switch/">
-    <meta property="og:title" content="CLOS Network switching">
-    <meta property="og:description" content="Exploring CLOS Network switch designs and their visualization using interactive 3D models">
-    <meta property="og:image" content="https://djs55.github.io/switch/switch-clos.png">
-    <meta property="og:image:alt" content="A CLOS network switch design diagram">
-    
-    <link rel="icon" href="/favicon.ico">
-    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
-
-    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
-    <link rel="stylesheet" href="/theme.css" />
-    <script src="/theme.js"></script>
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/switch/">
+<meta property="og:url" content="https://dave.recoil.org/switch/">
+<meta property="og:title" content="Understanding CLOS Network Switches · Dave Scott">
+<meta property="og:type" content="article">
+<title>Understanding CLOS Network Switches · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="A deep dive into the architecture of network switches, featuring an interactive 3D visualization of CLOS networks, inspired by Sandy Fraser&#x27;s approach to designing large-scale switches.">
+<meta property="og:description" content="A deep dive into the architecture of network switches, featuring an interactive 3D visualization of CLOS networks, inspired by Sandy Fraser&#x27;s approach to designing large-scale switches.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://djs55.github.io/switch/switch-clos.png">
+<meta property="og:image" content="https://djs55.github.io/switch/switch-clos.png">
+<meta property="og:image:alt" content="A CLOS network switch design diagram">
+</head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
 
-    <body class="terminal">
-
-        <div class="container">
-          <div class="terminal-nav">
-            <header class="terminal-logo">
-              <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-            </header>
-          <nav class="terminal-menu">
-            <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-              <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-              <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-              <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-              <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
-            </ul>
-          </nav>
-        </div>
-    
-        <div class="container">
-            <p>
+<article>
+<time>09 March 2025 · Dave Scott</time>
+<h1>Understanding CLOS Network Switches</h1>
+<p>
             Network switches are devices that connect multiple computers together. They
             receive data from one input &quot;port&quot; and forward it to the best
             output &quot;port&quot;. Normally we don't give much thought to what happens
@@ -60,7 +42,7 @@
             about how to build one.
             </p>
             <center>
-                <img src="switch-black-box.png" alt="A network switch connecting lots of inputs to lots of outputs" class="diagram" style="width: 50%; height: auto;">
+                <img src="/switch/switch-black-box.png" alt="A network switch connecting lots of inputs to lots of outputs" class="diagram" style="width: 50%; height: auto;">
             </center>
             <p>
             The networking pioneer
@@ -68,12 +50,12 @@
                 Sandy Fraser
             </a> liked to describe switches being like
             a tree of &quot;multiplexers&quot;, each squashing multiple inputs into a
-            single output, until everything is squashed together in the middle of 
+            single output, until everything is squashed together in the middle of
             the switch, and then a tree of &quot;demultiplexers&quot; which split the
             data and direct the individual messages to the correct outputs.
             </p>
             <center>
-                <img src="switch-mux.png" alt="A network switch as a tree of multiplexers and demultiplexers" class="diagram" style="width: 50%; height: auto;">
+                <img src="/switch/switch-mux.png" alt="A network switch as a tree of multiplexers and demultiplexers" class="diagram" style="width: 50%; height: auto;">
             </center>
             <p>
             This is a fun high-level way to think about it, but if the switch has a large
@@ -97,7 +79,7 @@
             Sandy used a CLOS network design for his switches, which looked something like this:
             </p>
             <center>
-                <img src="switch-clos.png" alt="A CLOS network switch design used by Sandy" class="diagram" style="width: 50%; height: auto;">
+                <img src="/switch/switch-clos.png" alt="A CLOS network switch design used by Sandy" class="diagram" style="width: 50%; height: auto;">
             </center>
             <p>
             In the diagram above, the switch has 16 input ports and 16 output ports, and
@@ -111,11 +93,11 @@
             </p>
             <div id="switch" style="text-align: center;"></div>
             <div style="text-align: center; margin: 15px auto 20px; width: 90%;">
-                <input type="range" id="twistSlider" min="0" max="100" value="50" 
-                       style="width: 100%; accent-color: #0c6; height: 15px; cursor: pointer;">
+                <input type="range" id="twistSlider" aria-label="Twist from switch to multiplexer" min="0" max="100" value="50"
+                       >
                 <div style="display: flex; justify-content: space-between; width: 100%; margin: 5px auto 0;">
-                    <span style="font-size: 0.9em; color: var(--font-color);">Switch</span>
-                    <span style="font-size: 0.9em; color: var(--font-color);">Multiplexer</span>
+                    <span style="font-size: 0.9em;">Switch</span>
+                    <span style="font-size: 0.9em;">Multiplexer</span>
                 </div>
             </div>
 
@@ -127,7 +109,7 @@
         const container = document.getElementById('switch');
         const containerWidth = container.clientWidth * 0.9; // 90% of container width
         const containerHeight = containerWidth * (400/900); // Maintain aspect ratio
-        
+
         // Fixed aspect ratio for consistent view
         const camera = new THREE.PerspectiveCamera(75, containerWidth/containerHeight, 0.1, 10000);
         const renderer = new THREE.WebGLRenderer({ alpha: true });
@@ -136,6 +118,7 @@
         renderer.domElement.style.background = 'transparent';
         renderer.domElement.style.margin = '0 auto';
         renderer.domElement.style.display = 'block';
+        renderer.domElement.setAttribute('aria-label', 'CLOS network wiring diagram');
         // find the switch element and append the renderer to it
         document.getElementById('switch').appendChild(renderer.domElement);
         //document.body.appendChild(renderer.domElement);
@@ -282,9 +265,10 @@
         // Recolour lines and nodes from the page theme, and refresh when the
         // theme changes (manual toggle or OS preference flip)
         function applyThemeColors() {
-            const css = getComputedStyle(document.documentElement);
-            lineMaterial.color.set(css.getPropertyValue('--font-color').trim() || '#000');
-            const blue = css.getPropertyValue('--primary-color').trim() || '#0000ff';
+            const twistControl = document.getElementById('twistSlider');
+            const css = getComputedStyle(document.body);
+            lineMaterial.color.set(css.color);
+            const blue = getComputedStyle(twistControl).accentColor;
             middle1Material.color.set(blue);
             middle2Material.color.set(blue);
             middle3Material.color.set(blue);
@@ -360,43 +344,15 @@
 
         // Slider control for twist
         const twistSlider = document.getElementById('twistSlider');
-        
+
         // Initial twist angle based on slider
         let twistAngle = (parseInt(twistSlider.value) / 100) * (Math.PI / 2); // 0 to π/2
-        
+
         // Listen for slider changes
         twistSlider.addEventListener('input', function() {
             twistAngle = (parseInt(this.value) / 100) * (Math.PI / 2); // 0 to π/2
         });
-        
-        // Support touch events for mobile
-        twistSlider.addEventListener('touchstart', function(e) {
-            e.preventDefault(); // Prevent scrolling while touching slider
-        }, { passive: false });
-        
-        // Additional touch handlers to improve mobile experience
-        twistSlider.addEventListener('touchmove', function(e) {
-            e.preventDefault();
-            
-            // Calculate slider value from touch position
-            if (e.touches.length > 0) {
-                const touch = e.touches[0];
-                const sliderRect = this.getBoundingClientRect();
-                const sliderWidth = sliderRect.width;
-                const touchX = touch.clientX - sliderRect.left;
-                
-                // Calculate percentage (0-100)
-                let percentage = (touchX / sliderWidth) * 100;
-                percentage = Math.max(0, Math.min(100, percentage)); // Clamp between 0-100
-                
-                // Update slider value
-                this.value = percentage;
-                
-                // Update twist angle
-                twistAngle = (percentage / 100) * (Math.PI / 2);
-            }
-        }, { passive: false });
-        
+
         renderer.domElement.addEventListener('contextmenu', (event) => {
             event.preventDefault(); // Prevent right-click context menu
         });
@@ -554,28 +510,27 @@
             // Get the container's width (which should be the width of the text column)
             const switchContainer = document.getElementById('switch');
             const textColumnWidth = switchContainer.parentElement.clientWidth;
-            
+
             // Use 90% of the text column width
             const containerWidth = textColumnWidth * 0.9;
             const containerHeight = containerWidth * (400/900); // Maintain original aspect ratio
-            
+
             // Update renderer size
             renderer.setSize(containerWidth, containerHeight);
-            
+
             // Update camera aspect ratio
             camera.aspect = containerWidth / containerHeight;
             camera.updateProjectionMatrix();
-            
+
             // Update slider width to match container width
             const sliderContainer = document.getElementById('twistSlider').parentElement;
-            const labelContainer = sliderContainer.querySelector('div');
             sliderContainer.style.width = `${containerWidth}px`;
-            labelContainer.style.width = `${containerWidth * 0.8}px`;
+
         }
-        
+
         // Call once on load to set initial sizes
         handleResize();
-        
+
         // Add event listener for window resize
         window.addEventListener('resize', handleResize);
     </script>
@@ -584,6 +539,9 @@
     Back in the early 2000s I was lucky enough to work with him to help visualise
     the working of the switch and simulate how well it performed under various
     traffic load levels and traffic patterns. Fun times!
-    </div>
+
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
 </body>
 </html>

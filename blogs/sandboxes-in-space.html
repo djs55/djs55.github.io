@@ -1,61 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Sandboxes in space - Dave Scott</title>
-    <meta name="description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space!)">
-    <meta name="author" content="Dave Scott">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/blogs/sandboxes-in-space.html">
+<meta property="og:url" content="https://dave.recoil.org/blogs/sandboxes-in-space.html">
+<meta property="og:title" content="Sandboxes in space · Dave Scott">
+<meta property="og:type" content="article">
+<title>Sandboxes in space · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="ESA’s Hera spacecraft is investigating an asteroid impact and will host a software sandbox in deep space.">
+<meta property="og:description" content="ESA’s Hera spacecraft is investigating an asteroid impact and will host a software sandbox in deep space.">
+<meta property="og:image" content="https://dave.recoil.org/blogs/sandboxes-in-space-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sandboxes in space. Hera image of Dimorphos and Didymos against black space. ©ESA.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dave.recoil.org/blogs/sandboxes-in-space-card.jpg">
+<meta name="twitter:image:alt" content="Sandboxes in space. Hera image of Dimorphos and Didymos against black space. ©ESA.">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://dave.recoil.org/blogs/sandboxes-in-space.html">
-    <meta property="og:title" content="Sandboxes in space">
-    <meta property="og:description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space!)">
-
-    <!-- Twitter -->
-    <meta property="og:image" content="https://dave.recoil.org/blogs/sandboxes-in-space-card.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Sandboxes in space. Hera image of Dimorphos and Didymos against black space. ©ESA.">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://dave.recoil.org/blogs/sandboxes-in-space-card.jpg">
-    <meta name="twitter:image:alt" content="Sandboxes in space. Hera image of Dimorphos and Didymos against black space. ©ESA.">
-    <meta name="twitter:url" content="https://dave.recoil.org/blogs/sandboxes-in-space.html">
-    <meta name="twitter:title" content="Sandboxes in space">
-    <meta name="twitter:description" content="ESA’s Hera spacecraft returns to survey the damage done by NASA's DART (and it runs sandboxes in space)">
-
-    <link rel="icon" href="/favicon.ico">
-    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
-
-    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
-    <link rel="stylesheet" href="/theme.css" />
-    <script src="/theme.js"></script>
-  </head>
-
-  <body class="terminal">
-
-    <div class="container">
-      <div class="terminal-nav">
-        <header class="terminal-logo">
-          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-        </header>
-      <nav class="terminal-menu">
-        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
-        </ul>
-      </nav>
-    </div>
-
-    <div class="container">
-      <h1>Sandboxes in space</h1>
-      <p><a href="https://www.sciencefocus.com/space/the-race-to-dodge-an-asteroid">Larry Niven once said</a>:</p>
+<article>
+<time>25 November 2026 · Dave Scott</time>
+<h1>Sandboxes in space</h1>
+<p><a href="https://www.sciencefocus.com/space/the-race-to-dodge-an-asteroid">Larry Niven once said</a>:</p>
       <blockquote>
         <p>“The dinosaurs are extinct because they didn’t have a space programme”</p>
       </blockquote>
@@ -66,7 +48,7 @@
         which changed its orbit (slightly) around the larger &quot;parent&quot;
         asteroid Didymos.<sup id="fnref1"><a href="#fn1" aria-label="Footnote 1">1</a></sup></p>
 
-      <p>Well, the humans are back! 
+      <p>Well, the humans are back!
 <a href="https://www.esa.int/missions/about-us/directorates/operations/space-safety/hera">ESA sent Hera</a> (like a high-tech insurance loss adjuster) to survey the damage.
         ESA shared the
         <a href="https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact">first
@@ -109,7 +91,7 @@
 
       <p>I notice that:</p>
       <ul>
-        <li>on my laptop, <a href="https://docs.docker.com/ai/sandboxes/security/isolation/">Docker Sandboxes</a>  
+        <li>on my laptop, <a href="https://docs.docker.com/ai/sandboxes/security/isolation/">Docker Sandboxes</a>
           give each agent its own <a href="/docker-has-always-used-microvms/">microVM</a>, isolated from each other and the host using hardware;</li>
         <li>signed OCI image digests identify and authenticate the specific software to run; and</li>
         <li>the VMM itself can limit I/O and impose quotas.</li>
@@ -124,6 +106,9 @@
           <a href="https://www.docker.com/blog/cool-hacks-spotlight-dart/">2018 Cool Hacks talk at DockerCon</a>.
           <a href="#fnref1" aria-label="Back to the text">&#8617;</a></li>
       </ol>
-    </div>
-  </body>
+
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+</body>
 </html>

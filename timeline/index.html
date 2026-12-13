@@ -155,6 +155,19 @@ html.boot-sync body { animation: boot-sync .28s steps(4) 1; }
   .js .zz-year.left .zz-card, .js .zz-year.right .zz-card { transform: translateY(24px); }
   .js .zz-year.seen .zz-card { transform: none; }
 }
+.site-nav{display:flex;align-items:center;gap:1.5em;flex-wrap:wrap;font:15px system-ui;padding:24px 0;border-bottom:1px solid;margin-bottom:2em}
+.site-nav a{color:inherit;text-decoration:none}
+.site-nav .mark{margin-right:auto;color:var(--primary-color);font:bold 22px monospace}
+.site-nav .mark:after{content:"_"}
+.site-nav button{font:13px monospace;border:none;padding:0}
+@media(max-width:640px){.site-nav{font-size:13px;gap:10px}.site-nav .mark{font-size:17px}}
+@media(max-width:430px){
+.site-nav{display:grid;grid-template-columns:auto 1fr auto;padding:12px 0}
+.site-nav .mark{grid-column:1/3}
+.site-nav button{grid-area:1/3;justify-self:end}
+.site-nav a:nth-child(3){justify-self:center}
+.site-nav a:nth-child(4){justify-self:end}
+}
 </style>
   </head>
 
@@ -175,24 +188,14 @@ html.boot-sync body { animation: boot-sync .28s steps(4) 1; }
   </defs>
 </svg>
     <div id="boot" data-style="x11" aria-hidden="true"><pre></pre><span class="skip">click or press any key to skip</span><span class="noise"></span><svg class="xcursor" viewBox="0 0 16 16"><path d="M2 2 14 14M14 2 2 14" stroke="#fff" stroke-width="5"/><path d="M2 2 14 14M14 2 2 14" stroke="#000" stroke-width="2.4"/></svg></div>
-
+<div class="container"><nav class="site-nav"><a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</nav></div>
     <div class="container">
-      <div class="terminal-nav">
-        <header class="terminal-logo">
-          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-        </header>
-      <nav class="terminal-menu">
-        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
-        </ul>
-      </nav>
-    </div>
-
-    <div class="container">
-      <div class="lede"><p>
+      <h1>Systems timeline</h1><div class="lede"><p>
         My work on Docker grew out of earlier work on MirageOS, OCaml and the
         <a href="https://xapi-project.github.io/">Xapi</a> / Xen toolstack. We explored how to build systems from reusable,
         type-safe libraries: network protocols, storage and the machinery for managing VMs.

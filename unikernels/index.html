@@ -1,57 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Reflections on Unikernels</title>
-    <meta name="description" content="Reflections on Unikernels">
-    <meta name="author" content="Dave Scott">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dave.recoil.org/unikernels/">
-    <meta property="og:title" content="Reflections on Unikernels">
-    <meta property="og:description" content="Thoughts on Unikernels after 10 years">
-    <meta property="og:image" content="https://dave.recoil.org/djs55.png">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://dave.recoil.org/unikernels/">
-    <meta name="twitter:title" content="Reflections on Unikernels">
-    <meta name="twitter:description" content="Thoughts on Unikernels after 10 years">
-    <meta name="twitter:image" content="https://dave.recoil.org/djs55.png">
-    
-    <link rel="icon" href="/favicon.ico">
-    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
-
-    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
-    <link rel="stylesheet" href="/theme.css" />
-    <script src="/theme.js"></script>
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/unikernels/">
+<meta property="og:url" content="https://dave.recoil.org/unikernels/">
+<meta property="og:title" content="thoughts on Unikernels · Dave Scott">
+<meta property="og:type" content="article">
+<title>thoughts on Unikernels · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="Thoughts on Unikernels, after our 2013 paper (&quot;Unikernels: Library Operating Systems for the Cloud&quot;) won one of the Influential Paper Awards at the 2025 ASPLOS conference.">
+<meta property="og:description" content="Thoughts on Unikernels, after our 2013 paper (&quot;Unikernels: Library Operating Systems for the Cloud&quot;) won one of the Influential Paper Awards at the 2025 ASPLOS conference.">
+<meta property="og:image" content="https://dave.recoil.org/djs55.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dave.recoil.org/djs55.png">
+</head>
 <body>
-
-    <body class="terminal">
-
-        <div class="container">
-          <div class="terminal-nav">
-            <header class="terminal-logo">
-              <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-            </header>
-          <nav class="terminal-menu">
-            <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-              <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-              <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-              <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-              <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
-            </ul>
-          </nav>
-        </div>
-    
-        <div class="container">
-            <p>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
+<aside><small>On this page</small><a href="#s0">Why I like Unikernels</a><a href="#s1">Unikernels are library OSes</a><a href="#s2">Unikernels are a good choice for high-assurance applications</a><a href="#s3">Unikernels allow experimentation</a><a href="#s4">Lots of different styles of Unikernels exist</a></aside>
+<article>
+<time>01 April 2025 · Dave Scott</time>
+<h1>thoughts on Unikernels</h1>
+<p>
                 Unikernels are single-purpose appliances where an application is linked with everything
                 that it needs, including kernel drivers, into a single binary which can be run in the cloud.
                 Our <a href="https://dave.recoil.org/papers/final/asplos2013.pdf">2013 paper (&quot;Unikernels: Library Operating Systems for the Cloud&quot;)</a>
@@ -61,13 +43,13 @@
               </p>
               <p>
                 <center>
-                  <img src="unikernel.png" alt="Unikernel architecture" width="600px">
+                  <img src="/unikernels/unikernel.png" alt="Unikernel architecture" width="600px">
                   <br>
                   A typical MirageOS unikernel
                   <br>
                 </center>
               </p>
-            <h1>Why I like Unikernels</h1>
+            <h2 id="s0">Why I like Unikernels</h2>
             <p>
                 Unikernels allow us to explore new ideas: to rethink old OS interfaces and to remove unnecessary
                 layers of code accumulated over the last several decades.
@@ -77,7 +59,7 @@
                 Now that we have common interfaces like Xen `netfront` and `blkfront` and `virtio-net` and `virtio-blk` it's feasible
                 to write a new OS that can run on any cloud provider, using the hypervisor as a common substrate.
               </p>
-            <h1>Unikernels are library OSes</h1>
+            <h2 id="s1">Unikernels are library OSes</h2>
             <p>
               Unikernels are also &quot;library OSes&quot; where network stacks and device drivers are libraries
               which are linked directly with the custom application logic into a single binary.
@@ -108,7 +90,7 @@
                 The same <a href="https://github.com/moby/vpnkit">vpnkit</a> tool (based on the Mirage OS libraries) can also be used to provide network
                 connectivity to containers running in <a href="https://docs.docker.com/engine/security/rootless/">docker's rootless mode</a>.
             </p>
-            <h1>Unikernels are a good choice for high-assurance applications</h1>
+            <h2 id="s2">Unikernels are a good choice for high-assurance applications</h2>
             <p>
               Due to only linking code that is actually needed, unikernels have a naturally reduced attack
               surface compared to traditional applications.
@@ -120,7 +102,7 @@
             </p>
             <p>
               <center>
-                <img src="xen.png" alt="Xen architecture" width="600px">
+                <img src="/unikernels/xen.png" alt="Xen architecture" width="600px">
                 <br>
                 The xenstore service in Xen configures connections between driver domains and user VMs
                 <br>
@@ -138,7 +120,7 @@
               had already written
               a fast, memory-safe implementation of
               <a href="https://github.com/mirage/ocaml-xenstore">xenstore written in OCaml</a>, which we
-              could then 
+              could then
               <a href="https://mirage.io/blog/xenstore-stub-domain">port to run as an isolated unikernel VM</a>
               using MirageOS,
               increasing our confidence in the overall security of the system.
@@ -170,7 +152,7 @@
               and the user application VMs. The MirageOS firewall VM is the
               last line of defence between the user applications and the hostile Internet.
             </p>
-            <h1>Unikernels allow experimentation</h1>
+            <h2 id="s3">Unikernels allow experimentation</h2>
             <p>
               Traditional OSes have mature but relatively fixed interfaces between kernel and user code. Since unikernels run
               everything linked together in the same binary, we can experiment with new interfaces more easily.
@@ -181,7 +163,7 @@
               connection state (sequence numbers etc) over shared memory to the unikernel. This was easy to do because
               the TCP/IP stack was a library which we could easily customize.
             </p>
-            <h1>Lots of different styles of Unikernels exist</h1>
+            <h2 id="s4">Lots of different styles of Unikernels exist</h2>
             <p>
               Since we worked on MirageOS, several other interesting unikernel projects have appeared.
               <a href="https://github.com/unikraft/unikraft">UniKraft</a>
@@ -199,6 +181,9 @@
             <a href="https://dl.acm.org/doi/10.1145/3552326.3587458">Unikernel Linux (UKL)</a> which treats Linux itself as a library
             which can be linked directly against a single process.
           </p>
-    </div>
+
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
 </body>
 </html>

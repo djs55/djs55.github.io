@@ -43,7 +43,7 @@
       <title>Hello World with Gaussian Splats</title>
       <link>https://dave.recoil.org/splats/</link>
       <guid>https://dave.recoil.org/splats/</guid>
-      <pubDate>Wed, 01 Jan 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <description>An interactive 3D Gaussian splat viewer showing a scene reconstructed from a photo using Apple's ml-sharp library.</description>
     </item>
 
@@ -51,7 +51,7 @@
       <title>Thoughts on Unikernels</title>
       <link>https://dave.recoil.org/unikernels/</link>
       <guid>https://dave.recoil.org/unikernels/</guid>
-      <pubDate>Wed, 01 Apr 2025 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 01 Apr 2025 00:00:00 +0000</pubDate>
       <description>Thoughts on Unikernels, after our 2013 paper ("Unikernels: Library Operating Systems for the Cloud") won one of the Influential Paper Awards at the 2025 ASPLOS conference.</description>
     </item>
 

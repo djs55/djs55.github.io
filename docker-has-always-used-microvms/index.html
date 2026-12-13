@@ -1,38 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Docker has always used microVMs - Dave Scott</title>
-    <meta name="description" content="Docker Desktop has always run containers inside a minimal, purpose-built VM. Here is why, and what it bought us.">
-    <meta name="author" content="Dave Scott">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://dave.recoil.org/docker-has-always-used-microvms/">
-    <meta property="og:title" content="Docker has always used microVMs">
-    <meta property="og:description" content="Docker Desktop has always run containers inside a minimal, purpose-built VM. Here is why, and what it bought us.">
-    <meta property="og:image" content="https://dave.recoil.org/docker-has-always-used-microvms/microvms.jpg">
-    <meta property="og:image:alt" content="Always has been meme: wait, Docker uses microVMs? Always has been (since 2016)">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://dave.recoil.org/docker-has-always-used-microvms/">
-    <meta name="twitter:title" content="Docker has always used microVMs">
-    <meta name="twitter:description" content="Docker Desktop has always run containers inside a minimal, purpose-built VM. Here is why, and what it bought us.">
-    <meta name="twitter:image" content="https://dave.recoil.org/docker-has-always-used-microvms/microvms.jpg">
-    <meta name="twitter:image:alt" content="Always has been meme: wait, Docker uses microVMs? Always has been (since 2016)">
-
-    <link rel="icon" href="/favicon.ico">
-    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
-
-    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
-    <link rel="stylesheet" href="/theme.css" />
-    <script src="/theme.js"></script>
-    <style>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/docker-has-always-used-microvms/">
+<meta property="og:url" content="https://dave.recoil.org/docker-has-always-used-microvms/">
+<meta property="og:title" content="Docker has always used microVMs (well, since 2016) · Dave Scott">
+<meta property="og:type" content="article">
+<title>Docker has always used microVMs (well, since 2016) · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="Docker Desktop has always run containers inside a minimal, purpose-built VM. Here is why, and what it bought us.">
+<meta property="og:description" content="Docker Desktop has always run containers inside a minimal, purpose-built VM. Here is why, and what it bought us.">
+<style>
       .microvm-timeline { margin: 2rem 0; }
       .microvm-timeline h2 { margin-bottom: 1rem; }
       .microvm-timeline ol { list-style: none; padding: 0; margin: 0; }
@@ -57,29 +40,27 @@
         .microvm-timeline .milestone { padding-left: 1rem; }
       }
     </style>
-  </head>
-
-  <body class="terminal">
-
-    <div class="container">
-      <div class="terminal-nav">
-        <header class="terminal-logo">
-          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-        </header>
-      <nav class="terminal-menu">
-        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
-        </ul>
-      </nav>
-    </div>
-
-    <div class="container">
-      <h1>Docker has always used microVMs (well, since 2016)</h1>
-
-      <p>
+<meta property="og:image" content="https://dave.recoil.org/docker-has-always-used-microvms/microvms.jpg">
+<meta property="og:image:alt" content="Always has been meme: wait, Docker uses microVMs? Always has been (since 2016)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dave.recoil.org/docker-has-always-used-microvms/microvms.jpg">
+<meta name="twitter:image:alt" content="Always has been meme: wait, Docker uses microVMs? Always has been (since 2016)">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
+<aside><small>On this page</small><a href="#s0">Unikernels are microVMs</a><a href="#microvm-timeline-title">Brief timeline (some sequences may be shortened)</a><a href="#s2">A library VMM for Desktop applications</a><a href="#s3">Docker for Mac in 2015-2016</a><a href="#s4">And now in 2026</a><a href="#s5">Further reading</a><a href="#s6">Footnote</a><a href="#s7">ChangeLog</a></aside>
+<article>
+<time>03 October 2026 · Dave Scott</time>
+<h1>Docker has always used microVMs (well, since 2016)</h1>
+<p>
         There's a lot of buzz about &quot;microVMs&quot;, where a workload runs
         with a stripped down Linux kernel, on a minimalist VMM such as
         <a href="https://github.com/firecracker-microvm/firecracker">firecracker</a>
@@ -89,10 +70,10 @@
         What if I told you that Docker Desktop has always used microVMs? (since 2016)
       </p>
       <p>
-        <img src="microvms.jpg" alt="Always has been meme: wait, Docker uses microVMs? Always has been (since 2016)"/>
+        <img src="/docker-has-always-used-microvms/microvms.jpg" alt="Always has been meme: wait, Docker uses microVMs? Always has been (since 2016)"/>
       </p>
 
-     <h1>Unikernels are microVMs</h1>
+     <h2 id="s0">Unikernels are microVMs</h2>
       <p>
         Unikernels can be considered an early form of microVM. Rather than booting a full Linux kernel on a full
         VMM, a unikernel links an app with only the drivers, filesystems and subsystems it actually needs; other code is
@@ -229,7 +210,7 @@
         </ol>
       </aside>
 
-      <h1 style="clear: both">A library VMM for Desktop applications</h1>
+      <h2 id="s2">A library VMM for Desktop applications</h2>
       <p>
         Our priority back then wasn't to add microVMs to Docker for their own sake.
         Instead our goal was to make Docker feel like a native app on Mac and Windows, rather than a bundle of components.
@@ -259,7 +240,7 @@
         <a href="https://github.com/containerd/nerdbox">containerd/nerdbox</a>.
       </p>
 
-      <h1>Docker for Mac in 2015-2016</h1>
+      <h2 id="s3">Docker for Mac in 2015-2016</h2>
       <p>
         Docker for Mac began in 2015 as <strong>Project Piñata</strong>, a skunkworks project
         to make Docker useful to more developers. In this 2018 tweet, Solomon Hykes recalls
@@ -297,7 +278,7 @@
         <iframe class="video-embed" title="The OG Docker for Mac beta installation experience (2015)" width="560" height="315" src="https://crank.recoil.org/videos/embed/3re5G972kkqjzzujxHQ3E6" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px;"></iframe>
       <p>
       </p>
-      <h1>And now in 2026</h1>
+      <h2 id="s4">And now in 2026</h2>
       <p>
         The Docker microVM tech is the foundation of both Docker Desktop and also <em>Docker Sandboxes</em>
         (<a href="https://www.docker.com/blog/why-microvms-the-architecture-behind-docker-sandboxes/">why microVMs</a>),
@@ -315,7 +296,7 @@
         and try `sbx run claude`.
       </p>
 
-      <h1>Further reading</h1>
+      <h2 id="s5">Further reading</h2>
 
       <p>
         To read more about the history of the tech, check out the article
@@ -327,7 +308,7 @@
         Join the discussion on <a href="https://lnkd.in/p/eqES2ztb">LinkedIn</a>.
       </p>
 
-      <h1>Footnote</h1>
+      <h2 id="s6">Footnote</h2>
       <p id="fn1">
       <sup>1</sup>
       Although we were aiming to make everything a library and link into a static
@@ -336,7 +317,7 @@
       <a href="#fnref1" aria-label="Back to the text">&#8617;</a>
       </p>
 
-      <h1>ChangeLog</h1>
+      <h2 id="s7">ChangeLog</h2>
       <ul>
       <li>2026-10-03: original version</li>
       <li>2026-10-04: added more history and cool install video </li>
@@ -344,6 +325,9 @@
       <li>2026-10-09: added Simon Crosby's 2012 description of Bromium's micro-VMs, Intel Clear Containers and Kata Containers to the timeline</li>
       <li>2026-10-09: added Project Piñata's 2015 origins and Solomon Hykes's tweet about the first use of unikernel technology at Docker</li>
         </ul>
-    </div>
-  </body>
+
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+</body>
 </html>

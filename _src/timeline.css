@@ -1,0 +1,13 @@
+.site-nav{display:flex;align-items:center;gap:1.5em;flex-wrap:wrap;font:15px system-ui;padding:24px 0;border-bottom:1px solid;margin-bottom:2em}
+.site-nav a{color:inherit;text-decoration:none}
+.site-nav .mark{margin-right:auto;color:var(--primary-color);font:bold 22px monospace}
+.site-nav .mark:after{content:"_"}
+.site-nav button{font:13px monospace;border:none;padding:0}
+@media(max-width:640px){.site-nav{font-size:13px;gap:10px}.site-nav .mark{font-size:17px}}
+@media(max-width:430px){
+.site-nav{display:grid;grid-template-columns:auto 1fr auto;padding:12px 0}
+.site-nav .mark{grid-column:1/3}
+.site-nav button{grid-area:1/3;justify-self:end}
+.site-nav a:nth-child(3){justify-self:center}
+.site-nav a:nth-child(4){justify-self:end}
+}

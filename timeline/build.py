@@ -169,26 +169,9 @@ def head(title, extra_css, theme_color="#fff", color_scheme="light dark"):
 """
 
 
-NAV = """
-    <div class="container">
-      <div class="terminal-nav">
-        <header class="terminal-logo">
-          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-        </header>
-      <nav class="terminal-menu">
-        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-          %EXTRA%
-        </ul>
-      </nav>
-    </div>
-"""
-
-
-def nav(extra=""):
-    return NAV.replace("%EXTRA%", extra)
+def nav():
+    links = (HERE.parent / "_src/nav.html").read_text()
+    return f'<div class="container"><nav class="site-nav">{links}</nav></div>'
 
 
 def links_html(links):
@@ -378,10 +361,10 @@ A_JS = """
 
 
 def render_a(d, boot=False, title="Dave Scott: Systems timeline (zigzag)"):
-    out = [head(title, (BOOT_CSS if boot else "") + A_CSS), '  <body class="terminal">', ICONS, *([boot_html()] if boot else []),
-           nav('<li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>'),
+    out = [head(title, (BOOT_CSS if boot else "") + A_CSS + (HERE.parent / "_src/timeline.css").read_text()), '  <body class="terminal">', ICONS, *([boot_html()] if boot else []),
+           nav(),
            '    <div class="container">',
-           f'      <div class="lede">{d["intro"]}</div>', "      " + filters_html(),
+           f'      <h1>Systems timeline</h1><div class="lede">{d["intro"]}</div>', "      " + filters_html(),
            f'      <ul class="years">{year_links(d)}</ul>',
            '      <div class="zz" id="timeline"><div class="zz-line"></div><div class="zz-fill" id="fill"></div>']
     for i, y in enumerate(d["years"]):
