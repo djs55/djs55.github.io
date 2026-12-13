@@ -44,16 +44,22 @@
         the single-stream throughput with iperf3.</p>
 
       <img src="/blog/docker-networking-v4/iperf3.png" alt="iperf3 host.docker.internal -R showing 70GBit/sec throughput">
+      <p>That's 70GBit/sec on my Apple M3 Max.</p>
 
-      <p>Docker Desktop is 10 years old this year. Let's look back to see how the networking has changed since the first release in 2016.</p>
+      <p>Docker Desktop is 10 years old this year and the networking has changed a lot since then!</p>
+        <p>
+        What did the network stack look like back when we released the
+        <a href="https://web.archive.org/web/20191122200147/https://www.docker.com/blog/docker-for-mac-windows-beta/">Docker for Mac beta</a>?
+        We started by using the very convenient vmnet.framework from Apple:</p>
 
       <h2 id="s0">networking v1: vmnet.framework (2016)</h2>
 
-      <p>The network stack has changed a lot since we first released the
-        <a href="https://web.archive.org/web/20191122200147/https://www.docker.com/blog/docker-for-mac-windows-beta/">Docker for Mac beta</a>.
-        Back then we used the Apple vmnet.framework. The VM would DHCP, get an IP on an internal <code>192.168.64.0/24</code>, then the traffic would be NATed by the host kernel. It worked well for many people (including us!)</p>
+      <p>
+      The vmnet.framework allows e VM
+          to 
+        DHCP, get an IP on an internal <code>192.168.64.0/24</code>, then send traffic through a NAT in the host kernel. It worked well for many people (including us!)</p>
 
-      <figure style="max-width: 560px; margin: 1.5rem 0;">
+      <figure style="max-wid th: 560px; margin: 1.5rem 0;">
         <iframe title="Installing an early build of Docker for Mac in 2015" width="560" height="315"
           src="https://crank.recoil.org/videos/embed/3re5G972kkqjzzujxHQ3E6"
           style="display: block; max-width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
@@ -177,7 +183,13 @@ and
         <a href="https://www.docker.com/products/docker-desktop/">download Docker Desktop</a>, check in your settings that Docker VMM is enabled,
         and try <code>apk add</code> or <code>apt-get install</code> some packages, or run an <code>iperf3 -s</code> server on
         your host and connect to it from a container with <code>iperf3 -c host.docker.internal -R</code>.</p>
-
+<h2 id="s5">Changelog</h2>
+        <p>
+<ul>
+          <li>2026-12-02: initial version</li>
+          <li>2026-12-13: tweak the wording (and stylesheet)</li>
+</ul>
+        </p>
 </article>
 </main>
 <footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
