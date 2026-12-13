@@ -1,81 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Docker for Mac: reducing disk space - Dave Scott</title>
-    <meta name="description" content="Tips for reducing disk space usage of Docker for Mac">
-    <meta name="author" content="Dave Scott">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/blogs/docker-for-mac-disk-space.html">
+<meta property="og:url" content="https://dave.recoil.org/blogs/docker-for-mac-disk-space.html">
+<meta property="og:title" content="Docker for Mac: reducing disk space · Dave Scott">
+<meta property="og:type" content="article">
+<title>Docker for Mac: reducing disk space · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="Tips for reducing disk space usage in Docker for Mac by understanding and using TRIM.">
+<meta property="og:description" content="Tips for reducing disk space usage in Docker for Mac by understanding and using TRIM.">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="twitter:title" content="Docker for Mac: reducing disk space">
-    <meta name="twitter:description" content="Tips for reducing disk space usage of Docker for Mac">
-    <meta property="og:site_name" content="Dave Scott">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="Docker for Mac: reducing disk space">
-    <meta property="og:description" content="Tips for reducing disk space usage of Docker for Mac">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
-
-    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
-    <link rel="stylesheet" href="/theme.css" />
-    <script src="/theme.js"></script>
-    <style>
-      .blog-post {
-        max-width: 800px;
-        margin: 0 auto;
-      }
-      pre {
-        background-color: var(--code-bg-color);
-        padding: 1rem;
-        overflow-x: auto;
-        font-size: 0.9rem;
-        border-radius: 4px;
-        margin: 1.5rem 0;
-      }
-      code {
-        background-color: var(--code-bg-color);
-        padding: 0.2rem 0.4rem;
-        border-radius: 3px;
-        font-size: 0.9rem;
-      }
-      pre code {
-        background-color: transparent;
-        padding: 0;
-      }
-      .date {
-        color: var(--secondary-color);
-        font-style: italic;
-        margin-bottom: 2rem;
-      }
-    </style>
-  </head>
-
-  <body class="terminal">
-
-    <div class="container">
-      <div class="terminal-nav">
-        <header class="terminal-logo">
-          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-        </header>
-      <nav class="terminal-menu">
-        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
-        </ul>
-      </nav>
-    </div>
-
-    <div class="container blog-post">
-      <h1>Docker for Mac: reducing disk space</h1>
-      <div class="date">November 27, 2017</div>
-
-      <article>
-        <p><a href="https://www.docker.com/docker-mac">Docker for Mac</a> is a desktop app which allows building, testing and
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
+<aside><small>On this page</small><a href="#s0">What&#x27;s in the Docker.raw (or Docker.qcow)?</a><a href="#s1">Why does the file keep growing?</a><a href="#s2">Aside: SSD drives have a similar problem</a><a href="#s3">TRIM</a><a href="#s4">Automatic TRIM in Docker for Mac</a><a href="#s5">The code</a><a href="#s6">Status in Docker for Mac releases</a></aside>
+<article>
+<time>November 27, 2017 · Dave Scott</time>
+<h1>Docker for Mac: reducing disk space</h1>
+<p><a href="https://www.docker.com/docker-mac">Docker for Mac</a> is a desktop app which allows building, testing and
 running Dockerized apps on the Mac. Linux container images run inside a VM using a custom hypervisor called
 <a href="https://github.com/moby/hyperkit">hyperkit</a> -- part of the
 <a href="https://mobyproject.org">Moby open-source project</a>. The VM boots from an
@@ -91,7 +47,7 @@ Over time this file can grow and become large. This post explains</p>
 <li>how to shrink it again.</li>
 </ul>
 
-<h2>What's in the Docker.raw (or Docker.qcow)?</h2>
+<h2 id="s0">What's in the Docker.raw (or Docker.qcow)?</h2>
 
 <p>If a container creates or writes to a file then the effect depends on the path, for example:</p>
 
@@ -115,7 +71,7 @@ hard-coded sector size of the virtual disk device.</li>
 <p>So the <code>Docker.raw</code> (or <code>Docker.qcow2</code>) contain image and container data, written by the Linux
 <code>ext4</code> and <code>overlay</code> filesystems.</p>
 
-<h2>Why does the file keep growing?</h2>
+<h2 id="s1">Why does the file keep growing?</h2>
 
 <p>If Docker is used regularly, the size of the <code>Docker.raw</code> (or <code>Docker.qcow2</code>) can keep growing,
 even when files are deleted.</p>
@@ -138,7 +94,7 @@ number of blocks used is not necessarily the same as the file "size", as the fil
 / # sync</code></pre>
 
 <p>Back on the host check the file size again:</p>
-<pre><code>$ ls -s Docker.raw 
+<pre><code>$ ls -s Docker.raw
 12061704 Docker.raw</code></pre>
 
 <p>Note the increase in size from <code>9964528</code> to <code>12061704</code>, where the increase of <code>2097176</code> <code>512</code>-byte sectors
@@ -147,14 +103,14 @@ is approximately 1GiB, as expected. If you switch back to the <code>alpine</code
 / # sync</code></pre>
 
 <p>then check the file on the host:</p>
-<pre><code>$ ls -s Docker.raw 
+<pre><code>$ ls -s Docker.raw
 12059672 Docker.raw</code></pre>
 
 <p>The file has not got any smaller! Whatever has happened to the file inside the VM, the host doesn't seem to
 know about it.</p>
 
 <p>Next if you re-create the "same" <code>1GiB</code> file in the container again and then check the size again you will see:</p>
-<pre><code>$ ls -s Docker.raw 
+<pre><code>$ ls -s Docker.raw
 14109456 Docker.raw</code></pre>
 
 <p>It's got even bigger! It seems that if you create and destroy files in a loop, the size of the <code>Docker.raw</code>
@@ -174,7 +130,7 @@ ideal place for the file being extended.</p>
 The file on the host gets larger and larger, even though the filesystem inside the VM
 still reports plenty of free space.</p>
 
-<h2>Aside: SSD drives have a similar problem</h2>
+<h2 id="s2">Aside: SSD drives have a similar problem</h2>
 
 <p>SSD drives suffer from the same phenomenon. SSDs are only able to erase data in large blocks (where the
 "erase block" size is different from the exposed sector size) and the erase operation is quite slow. The
@@ -187,7 +143,7 @@ files will cause the SSD to fill up (from the point of view of the firmware) wit
 of view of the filesystem). Eventually the performance of the SSD will fall as the firmware has to spend
 more and more time compacting the stale data before it can free enough space for new data.</p>
 
-<h2>TRIM</h2>
+<h2 id="s3">TRIM</h2>
 
 <p>A <a href="https://en.wikipedia.org/wiki/Trim_(computing)">TRIM</a> command (or a <code>DISCARD</code> or <code>UNMAP</code>) allows a
 filesystem to signal to a disk that a range of sectors contain stale data and they can be forgotten.
@@ -200,13 +156,13 @@ This allows:</p>
 
 <p>So how do we make this work?</p>
 
-<h2>Automatic TRIM in Docker for Mac</h2>
+<h2 id="s4">Automatic TRIM in Docker for Mac</h2>
 
 <p>In Docker for Mac 17.11 there is a <a href="https://containerd.io">containerd</a> "task"
 called <code>trim-after-delete</code> listening for Docker image deletion events. It can be seen via the
 <code>ctr</code> command:</p>
 <pre><code>$ docker run --rm -it --privileged --pid=host walkerlee/nsenter -t 1 -m -u -i -n ctr t ls
-TASK                    PID     STATUS    
+TASK                    PID     STATUS
 vsudd                   1741    RUNNING
 acpid                   871     RUNNING
 diagnose                913     RUNNING
@@ -226,11 +182,11 @@ deleted, for example as part of a
 <p>then run <code>fstrim</code> manually from a terminal in the host:</p>
 <pre><code>$ docker run --rm -it --privileged --pid=host walkerlee/nsenter -t 1 -m -u -i -n fstrim /var/lib/docker</code></pre>
 <p>then check the file size:</p>
-<pre><code>$ ls -s Docker.raw 
+<pre><code>$ ls -s Docker.raw
 9965016 Docker.raw</code></pre>
 <p>The file is back to (approximately) it's original size -- the space has finally been freed!</p>
 
-<h2>The code</h2>
+<h2 id="s5">The code</h2>
 
 <p>There are two separate implementations of TRIM in Docker for Mac: one for <code>Docker.qcow2</code> and one for <code>Docker.raw</code>.
 On High Sierra running on an SSD, the default filesystem is
@@ -285,7 +241,7 @@ All of this means that the code is much more complicated and much slower than th
 presumably the implementation of <code>fcntl(F_PUNCHHOLE)</code> in the macOS kernel
 operates only on the filesystem metadata and doesn't involve any data copying!</p>
 
-<h2>Status in Docker for Mac releases</h2>
+<h2 id="s6">Status in Docker for Mac releases</h2>
 
 <p>As of 2017-11-28 the latest Docker for Mac edge version is <code>17.11.0-ce-mac40 (20561)</code> -- automatic TRIM
 on image delete is
@@ -339,7 +295,9 @@ Let me know how you get on in the <code>docker-for-mac</code> channel of the
 <a href="https://community.docker.com/registrations/groups/4316">Docker community slack</a>.
 If you hit a bug, file an issue on
 <a href="https://github.com/docker/for-mac">docker/for-mac on GitHub</a>.</p>
-      </article>
-    </div>
-  </body>
+
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+</body>
 </html>

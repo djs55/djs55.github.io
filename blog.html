@@ -1,184 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Dave Scott</title>
-    <meta name="description" content="Dave Scott's blog">
-    <meta name="author" content="Dave Scott">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/blog.html">
+<meta property="og:url" content="https://dave.recoil.org/blog.html">
+<meta property="og:title" content="Writing · Dave Scott">
+<meta property="og:type" content="website">
+<title>Writing · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="description" content="Dave Scott works on Docker, bringing the benefits of containers to developers everywhere.">
-    <meta name="twitter:title" content="Dave Scott's blog">
-    <meta name="twitter:description" content="Dave Scott works on Docker, bringing the benefits of containers to developers everywhere.">
-    <meta property="og:site_name" content="Dave Scott">
-    <meta property="og:type" content="object">
-    <meta property="og:title" content="Dave Scott's blog">
-    <meta property="og:description" content="Dave Scott works on Docker, bringing the benefits of containers to developers everywhere.">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="alternate" type="application/rss+xml" title="Dave Scott's Blog" href="/feed.xml">
-    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
-
-    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
-    <link rel="stylesheet" href="/theme.css" />
-    <script src="/theme.js"></script>
-  </head>
-
-  <body class="terminal">
-
-    <div class="container">
-      <div class="terminal-nav">
-        <header class="terminal-logo">
-          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-        </header>
-      <nav class="terminal-menu">
-        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
-        </ul>
-      </nav>
-    </div>
-
-    <div class="container">
-
-        <h1>Blog</h1>
-
-        <!-- 2026 -->
-        <article>
-            <h2><a href="/blog/docker-networking-v4/">2026-12-02: DockerVMM: even faster networking for containers</a></h2>
-            <p>How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.</p>
-        </article>
-
-        <article>
-            <h2><a href="/blogs/sandboxes-in-space.html">2026-11-25: Sandboxes in space</a></h2>
-            <p>ESA’s Hera spacecraft is investigating an asteroid impact and will host a software sandbox in deep space.</p>
-        </article>
-
-        <article>
-            <h2><a href="/docker-has-always-used-microvms/">2026-10-03: Docker has always used microVMs</a></h2>
-            <p>Docker Desktop has always run containers inside a minimal, purpose-built VM. Here is why, and what it bought us.</p>
-        </article>
-
-        <article>
-            <h2><a href="/everyone-hates-patch-queues/">2026-08-15: Everyone hates patch queues (but should they?)</a></h2>
-            <p>In the dark days before 2026 the standard advice was to avoid forking open-source projects: maybe a temporary patch is ok, but don't let it linger! Watch out or you'll get stuck in everlasting maintenance hell! I guess you'd better get reading git send email </p>
-        </article>
-
-        <article>
-            <h2><a href="/splats/">2026-01-01: Hello World with Gaussian Splats</a></h2>
-            <p>An interactive 3D Gaussian splat viewer showing a scene reconstructed from a photo using Apple's <a href="https://github.com/apple/ml-sharp">ml-sharp</a> library.</p>
-        </article>
-
-        <!-- 2025 -->
-         <article>
-            <h2><a href="/unikernels/">2025-04-01: thoughts on Unikernels</a></h2>
-            <p>Thoughts on Unikernels, after our <a href="https://dave.recoil.org/papers/final/asplos2013.pdf">2013 paper (&quot;Unikernels: Library Operating Systems for the Cloud&quot;)</a>
-                won one of the
-                <a href="https://www.asplos-conference.org/asplos2025/awards/">Influential Paper Awards</a>
-                at the 2025 ASPLOS conference.</p>
-         </article>
-        <article>
-            <h2><a href="/disk-compact/">2025-03-16: Docker containers, space usage and OCaml qcow2 disk defragmentation</a></h2>
-            <p>A deep dive into where data is stored in Docker containers, and how we could reclaim space using an OCaml qcow2 disk defragmentor</p>
-        </article>
-        <article>
-            <h2><a href="/switch/">2025-03-09: Understanding CLOS Network Switches</a></h2>
-            <p>A deep dive into the architecture of network switches, featuring an interactive 3D visualization of CLOS networks, inspired by Sandy Fraser's approach to designing large-scale switches.</p>
-        </article>
-        
-        <!-- 2023 -->
-        <article>
-            <h2><a href="https://www.docker.com/blog/unleash-docker-desktop-4-22-rapid-development/">2023-08-17: Summary of performance improvements in Docker Desktop 4.22</a></h2>
-            <p>Improved networking performance, faster builds, lower memory usage and a &quot;Resource Saver&quot; mode.</p>
-        </article>
-        
-        <article>
-            <h2><a href="https://www.docker.com/blog/docker-desktop-4-21/">2023-07-06: Summary of improvements in Docker Desktop 4.12</a></h2>
-            <p>Support for Wasm, better support for Rust, startup is much faster and there's a new UI to show builds.</p>
-        </article>
-
-        <!-- 2022 -->
-        <article>
-            <h2><a href="https://www.docker.com/blog/dockershim-not-needed-docker-desktop-with-kubernetes-1-24/">2022-04-18: Dockershim not needed: Docker Desktop with Kubernetes 1.24+</a></h2>
-            <p>Lots of people have been asking us about the removal of a component called "dockershim" from upstream Kubernetes and how this will affect Docker Desktop. <strong>It won't affect anyone at all.</strong></p>
-        </article>
-
-        <article>
-            <h2><a href="https://www.docker.com/blog/how-docker-desktop-networking-works-under-the-hood/">2022-01-25: How Docker Desktop Networking works under the hood</a></h2>
-            <p>All about the Unikernel-inspired userspace networking stack that connects containers to the outside world in Docker Desktop.</p>
-        </article>
-
-        <!-- 2020 -->
-        <article>
-            <h2><a href="https://appleinsider.com/articles/20/11/29/early-docker-build-demonstrates-incoming-apple-silicon-support">2020-11-29: Early Docker build demonstrates incoming Apple Silicon support</a></h2>
-            <p>An appleinsider post by Malcolm Owen based on my screenshot of an early Docker Desktop build running on Apple Silicon.</p>
-        </article>
-
-        <article>
-            <h2><a href="https://www.docker.com/blog/capturing-logs-in-docker-desktop/">2020-01-17: Capturing logs in Docker Desktop</a></h2>
-            <p>A deep-dive into how the logging system works, joint work with <a href="http://www.skjegstad.com/">Magnus Skjegstad</a></p>
-        </article>
-
-        <!-- 2019 -->
-        <article>
-            <h2><a href="https://www.docker.com/blog/new-filesharing-implementation-in-docker-desktop-windows/">2019-12-12: New Filesharing Implementation in Docker Desktop Windows improves inner loop UX</a></h2>
-            <p>We replaced a complex SMB/CIFS based implementation with a FUSE+VSOCK-based one, to increase reliability and performance.</p>
-        </article>
-
-        <article>
-            <h2><a href="https://www.docker.com/blog/addressing-time-drift-in-docker-desktop-for-mac/">2019-02-25: Addressing Time Drift in Docker for Mac</a></h2>
-            <p>Discusses time sync between the LinuxKit VM and the host.</p>
-        </article>
-
-        <!-- 2017 -->
-        <article>
-            <h2><a href="/blogs/docker-for-mac-disk-space.html">2017-11-28: Docker for Mac: reducing disk space</a></h2>
-            <p>Tips for reducing disk space usage in Docker for Mac by understanding and using TRIM.</p>
-        </article>
-
-        <!-- 2016 -->
-        <article>
-            <h2><a href="https://support.apple.com/en-us/103424">2016-09-20: macOS Sierra 10.12 release notes</a></h2>
-            <p>Apple's release notes for macOS Sierra 10.12, which includes a fix for CVE-2016-4739 affecting mDNSResponder, joint work with
-                <a href="http://www.skjegstad.com/">Magnus Skjegstad</a>
-                and
-                <a href="https://anil.recoil.org/">Anil Madhavapeddy</a>.
-            </p>
-        </article>
-
-        <!-- 2015 -->
-        <article>
-            <h2><a href="https://opam.ocaml.org/blog/opam-in-xenserver/">2015-02-18: Why we use OPAM for XenServer development</a></h2>
-            <p>Describing how XenServer development benefits from the new OCaml package manager, OPAM.</p>
-        </article>
-
-        <!-- 2014 -->
-        <article>
-            <h2><a href="https://xapi-project.github.io/getting-started/architecture.html">2014-12-02: Architecture of the &quot;xapi toolstack&quot; for Xen</a></h2>
-            <p>A high-level overview of the the &quot;xapi toolstack&quot; which supports clusters, shared storage with live migration, HA etc.</p>
-        </article>
-
-        <article>
-            <h2><a href="https://mirage.io/blog/introducing-irmin-in-xenstore">2014-07-21: Using Irmin to add fault-tolerance to the Xenstore database</a></h2>
-            <p>Xenstore is a critical component needed by hosts running the Xen hypervisor. We can use Irmin to add extra fault-tolerance.</p>
-        </article>
-
-        <!-- 2013 -->
-        <article>
-            <h2><a href="https://wiki.xenproject.org/index.php?title=Ceph_and_libvirt_technology_preview">2013-07-7: Ceph and libvirt technology preview</a> (with XenServer)</h2>
-            <p>Experimental packages which added support for libvirt and Ceph to XenServer.</p>
-        </article>
-
-        <!-- 2012 -->
-        <article>
-            <h2><a href="https://mirage.io/blog/xenstore-stub-domain">2012-09-12: Building a "Xenstore stub domain" with MirageOS</a></h2>
-            <p>Using MirageOS to harden a critical service called "xenstore", required by the Xen hypervisor.</p>
-        </article>
-    </div>
-
-  </body>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout archive writing">
+<aside><small>By year</small><a href="#y2026">2026</a><a href="#y2025">2025</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2020">2020</a><a href="#y2019">2019</a><a href="#y2017">2017</a><a href="#y2016">2016</a><a href="#y2015">2015</a><a href="#y2014">2014</a><a href="#y2013">2013</a><a href="#y2012">2012</a></aside>
+<div><h1>Writing</h1><a class="subscribe" href="/feed.xml">Subscribe via RSS ↗</a>
+<section id="y2026"><h2>2026</h2>
+<div class="entry">
+<time datetime="2026-12-02">02 Dec</time>
+<div><h3><a href="/blog/docker-networking-v4/">DockerVMM: even faster networking for containers</a></h3>
+<p>How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.</p></div></div>
+<div class="entry">
+<time datetime="2026-11-25">25 Nov</time>
+<div><h3><a href="/blogs/sandboxes-in-space.html">Sandboxes in space</a></h3>
+<p>ESA’s Hera spacecraft is investigating an asteroid impact and will host a software sandbox in deep space.</p></div></div>
+<div class="entry">
+<time datetime="2026-10-03">03 Oct</time>
+<div><h3><a href="/docker-has-always-used-microvms/">Docker has always used microVMs</a></h3>
+<p>Docker Desktop has always run containers inside a minimal, purpose-built VM. Here is why, and what it bought us.</p></div></div>
+<div class="entry">
+<time datetime="2026-08-15">15 Aug</time>
+<div><h3><a href="/everyone-hates-patch-queues/">Everyone hates patch queues (but should they?)</a></h3>
+<p>In the dark days before 2026 the standard advice was to avoid forking open-source projects: maybe a temporary patch is ok, but don't let it linger! Watch out or you'll get stuck in everlasting maintenance hell! I guess you'd better get reading git send email</p></div></div>
+<div class="entry">
+<time datetime="2026-01-01">01 Jan</time>
+<div><h3><a href="/splats/">Hello World with Gaussian Splats</a></h3>
+<p>An interactive 3D Gaussian splat viewer showing a scene reconstructed from a photo using Apple's <a href="https://github.com/apple/ml-sharp">ml-sharp</a> library.</p></div></div>
+</section><section id="y2025"><h2>2025</h2>
+<div class="entry">
+<time datetime="2025-04-01">01 Apr</time>
+<div><h3><a href="/unikernels/">thoughts on Unikernels</a></h3>
+<p>Thoughts on Unikernels, after our <a href="https://dave.recoil.org/papers/final/asplos2013.pdf">2013 paper (&quot;Unikernels: Library Operating Systems for the Cloud&quot;)</a> won one of the <a href="https://www.asplos-conference.org/asplos2025/awards/">Influential Paper Awards</a> at the 2025 ASPLOS conference.</p></div></div>
+<div class="entry">
+<time datetime="2025-03-16">16 Mar</time>
+<div><h3><a href="/disk-compact/">Docker containers, space usage and OCaml qcow2 disk defragmentation</a></h3>
+<p>A deep dive into where data is stored in Docker containers, and how we could reclaim space using an OCaml qcow2 disk defragmentor</p></div></div>
+<div class="entry">
+<time datetime="2025-03-09">09 Mar</time>
+<div><h3><a href="/switch/">Understanding CLOS Network Switches</a></h3>
+<p>A deep dive into the architecture of network switches, featuring an interactive 3D visualization of CLOS networks, inspired by Sandy Fraser's approach to designing large-scale switches.</p></div></div>
+</section><section id="y2023"><h2>2023</h2>
+<div class="entry">
+<time datetime="2023-08-17">17 Aug</time>
+<div><h3><a href="https://www.docker.com/blog/unleash-docker-desktop-4-22-rapid-development/">Summary of performance improvements in Docker Desktop 4.22</a></h3>
+<p>Improved networking performance, faster builds, lower memory usage and a &quot;Resource Saver&quot; mode.</p></div></div>
+<div class="entry">
+<time datetime="2023-07-06">06 Jul</time>
+<div><h3><a href="https://www.docker.com/blog/docker-desktop-4-21/">Summary of improvements in Docker Desktop 4.12</a></h3>
+<p>Support for Wasm, better support for Rust, startup is much faster and there's a new UI to show builds.</p></div></div>
+</section><section id="y2022"><h2>2022</h2>
+<div class="entry">
+<time datetime="2022-04-18">18 Apr</time>
+<div><h3><a href="https://www.docker.com/blog/dockershim-not-needed-docker-desktop-with-kubernetes-1-24/">Dockershim not needed: Docker Desktop with Kubernetes 1.24+</a></h3>
+<p>Lots of people have been asking us about the removal of a component called "dockershim" from upstream Kubernetes and how this will affect Docker Desktop. <strong>It won't affect anyone at all.</strong></p></div></div>
+<div class="entry">
+<time datetime="2022-01-25">25 Jan</time>
+<div><h3><a href="https://www.docker.com/blog/how-docker-desktop-networking-works-under-the-hood/">How Docker Desktop Networking works under the hood</a></h3>
+<p>All about the Unikernel-inspired userspace networking stack that connects containers to the outside world in Docker Desktop.</p></div></div>
+</section><section id="y2020"><h2>2020</h2>
+<div class="entry">
+<time datetime="2020-11-29">29 Nov</time>
+<div><h3><a href="https://appleinsider.com/articles/20/11/29/early-docker-build-demonstrates-incoming-apple-silicon-support">Early Docker build demonstrates incoming Apple Silicon support</a></h3>
+<p>An appleinsider post by Malcolm Owen based on my screenshot of an early Docker Desktop build running on Apple Silicon.</p></div></div>
+<div class="entry">
+<time datetime="2020-01-17">17 Jan</time>
+<div><h3><a href="https://www.docker.com/blog/capturing-logs-in-docker-desktop/">Capturing logs in Docker Desktop</a></h3>
+<p>A deep-dive into how the logging system works, joint work with <a href="http://www.skjegstad.com/">Magnus Skjegstad</a></p></div></div>
+</section><section id="y2019"><h2>2019</h2>
+<div class="entry">
+<time datetime="2019-12-12">12 Dec</time>
+<div><h3><a href="https://www.docker.com/blog/new-filesharing-implementation-in-docker-desktop-windows/">New Filesharing Implementation in Docker Desktop Windows improves inner loop UX</a></h3>
+<p>We replaced a complex SMB/CIFS based implementation with a FUSE+VSOCK-based one, to increase reliability and performance.</p></div></div>
+<div class="entry">
+<time datetime="2019-02-25">25 Feb</time>
+<div><h3><a href="https://www.docker.com/blog/addressing-time-drift-in-docker-desktop-for-mac/">Addressing Time Drift in Docker for Mac</a></h3>
+<p>Discusses time sync between the LinuxKit VM and the host.</p></div></div>
+</section><section id="y2017"><h2>2017</h2>
+<div class="entry">
+<time datetime="2017-11-28">28 Nov</time>
+<div><h3><a href="/blogs/docker-for-mac-disk-space.html">Docker for Mac: reducing disk space</a></h3>
+<p>Tips for reducing disk space usage in Docker for Mac by understanding and using TRIM.</p></div></div>
+</section><section id="y2016"><h2>2016</h2>
+<div class="entry">
+<time datetime="2016-09-20">20 Sep</time>
+<div><h3><a href="https://support.apple.com/en-us/103424">macOS Sierra 10.12 release notes</a></h3>
+<p>Apple's release notes for macOS Sierra 10.12, which includes a fix for CVE-2016-4739 affecting mDNSResponder, joint work with <a href="http://www.skjegstad.com/">Magnus Skjegstad</a> and <a href="https://anil.recoil.org/">Anil Madhavapeddy</a>.</p></div></div>
+</section><section id="y2015"><h2>2015</h2>
+<div class="entry">
+<time datetime="2015-02-18">18 Feb</time>
+<div><h3><a href="https://opam.ocaml.org/blog/opam-in-xenserver/">Why we use OPAM for XenServer development</a></h3>
+<p>Describing how XenServer development benefits from the new OCaml package manager, OPAM.</p></div></div>
+</section><section id="y2014"><h2>2014</h2>
+<div class="entry">
+<time datetime="2014-12-02">02 Dec</time>
+<div><h3><a href="https://xapi-project.github.io/getting-started/architecture.html">Architecture of the &quot;xapi toolstack&quot; for Xen</a></h3>
+<p>A high-level overview of the the &quot;xapi toolstack&quot; which supports clusters, shared storage with live migration, HA etc.</p></div></div>
+<div class="entry">
+<time datetime="2014-07-21">21 Jul</time>
+<div><h3><a href="https://mirage.io/blog/introducing-irmin-in-xenstore">Using Irmin to add fault-tolerance to the Xenstore database</a></h3>
+<p>Xenstore is a critical component needed by hosts running the Xen hypervisor. We can use Irmin to add extra fault-tolerance.</p></div></div>
+</section><section id="y2013"><h2>2013</h2>
+<div class="entry">
+<time datetime="2013-07-07">07 Jul</time>
+<div><h3><a href="https://wiki.xenproject.org/index.php?title=Ceph_and_libvirt_technology_preview">Ceph and libvirt technology preview</a> (with XenServer)</h3>
+<p>Experimental packages which added support for libvirt and Ceph to XenServer.</p></div></div>
+</section><section id="y2012"><h2>2012</h2>
+<div class="entry">
+<time datetime="2012-09-12">12 Sep</time>
+<div><h3><a href="https://mirage.io/blog/xenstore-stub-domain">Building a &quot;Xenstore stub domain&quot; with MirageOS</a></h3>
+<p>Using MirageOS to harden a critical service called "xenstore", required by the Xen hypervisor.</p></div></div>
+</section>
+</div></main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+</body>
 </html>

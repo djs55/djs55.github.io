@@ -1,73 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>DockerVMM: even faster networking for containers - Dave Scott</title>
-    <meta name="description" content="How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.">
-    <meta name="author" content="Dave Scott">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://dave.recoil.org/blog/docker-networking-v4/">
-    <meta property="og:title" content="DockerVMM: even faster networking for containers">
-    <meta property="og:description" content="How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.">
-    <meta property="og:image" content="https://dave.recoil.org/blog/docker-networking-v4/iperf3.png">
-    <meta property="og:image:width" content="1467">
-    <meta property="og:image:height" content="665">
-    <meta property="og:image:alt" content="iperf3 benchmark to host.docker.internal showing 70 Gbit/s throughput.">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://dave.recoil.org/blog/docker-networking-v4/iperf3.png">
-    <meta name="twitter:image:alt" content="iperf3 benchmark to host.docker.internal showing 70 Gbit/s throughput.">
-    <meta name="twitter:url" content="https://dave.recoil.org/blog/docker-networking-v4/">
-    <meta name="twitter:title" content="DockerVMM: even faster networking for containers">
-    <meta name="twitter:description" content="How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.">
-
-    <link rel="alternate" type="application/rss+xml" title="Dave Scott's Blog" href="/feed.xml">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
-
-    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
-    <link rel="stylesheet" href="/theme.css" />
-    <script src="/theme.js"></script>
-  </head>
-
-  <body class="terminal">
-
-    <div class="container">
-      <div class="terminal-nav">
-        <header class="terminal-logo">
-          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-        </header>
-      <nav class="terminal-menu">
-        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
-        </ul>
-      </nav>
-    </div>
-
-    <div class="container">
-      <h1>DockerVMM: even faster networking for containers</h1>
-
-      <p>Docker VMM became generally available in Docker Desktop on 
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/blog/docker-networking-v4/">
+<meta property="og:url" content="https://dave.recoil.org/blog/docker-networking-v4/">
+<meta property="og:title" content="DockerVMM: even faster networking for containers · Dave Scott">
+<meta property="og:type" content="article">
+<title>DockerVMM: even faster networking for containers · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.">
+<meta property="og:description" content="How four generations of Docker Desktop networking led to a faster network stack in Docker VMM.">
+<meta property="og:image" content="https://dave.recoil.org/blog/docker-networking-v4/iperf3.png">
+<meta property="og:image:width" content="1467">
+<meta property="og:image:height" content="665">
+<meta property="og:image:alt" content="iperf3 benchmark to host.docker.internal showing 70 Gbit/s throughput.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dave.recoil.org/blog/docker-networking-v4/iperf3.png">
+<meta name="twitter:image:alt" content="iperf3 benchmark to host.docker.internal showing 70 Gbit/s throughput.">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
+<aside><small>On this page</small><a href="#s0">networking v1: vmnet.framework (2016)</a><a href="#s1">networking v2: vpnkit</a><a href="#s2">Software (still) needs humans</a><a href="#s3">networking v3: gvisor</a><a href="#s4">networking v4: this time with AI</a></aside>
+<article>
+<time>02 December 2026 · Dave Scott</time>
+<h1>DockerVMM: even faster networking for containers</h1>
+<p>Docker VMM became generally available in Docker Desktop on
         <a href="https://www.docker.com/blog/announcing-docker-vmm-ga/">1 December 2026</a>. By building our own VMM (rather than using an off-the-shelf generic one) we have been able to optimize every aspect of it for running containers <b>and</b> untrusted AI agents.</p>
 
       <p>I'm particularly pleased with the new network stack, which is now the fourth stack we've shipped. Check out
         the single-stream throughput with iperf3.</p>
 
-      <img src="iperf3.png" alt="iperf3 host.docker.internal -R showing 70GBit/sec throughput">
+      <img src="/blog/docker-networking-v4/iperf3.png" alt="iperf3 host.docker.internal -R showing 70GBit/sec throughput">
 
       <p>Docker Desktop is 10 years old this year. Let's look back to see how the networking has changed since the first release in 2016.</p>
 
-      <h2>networking v1: vmnet.framework (2016)</h2>
+      <h2 id="s0">networking v1: vmnet.framework (2016)</h2>
 
       <p>The network stack has changed a lot since we first released the
         <a href="https://web.archive.org/web/20191122200147/https://www.docker.com/blog/docker-for-mac-windows-beta/">Docker for Mac beta</a>.
@@ -91,7 +71,7 @@
 
 <p>I decided to fix the problem once and for all by building a new network stack that made container traffic look local to firewalls and VPN clients. I got a few strange looks from across the office, but in a startup you can just fix things.</p>
 
-      <h2>networking v2: vpnkit</h2>
+      <h2 id="s1">networking v2: vpnkit</h2>
 
       <p>Docker for Mac already contained a number of open-source components including</p>
       <ul>
@@ -116,7 +96,7 @@
         account on a remote machine that already had an Internet connection.</p>
 
       <figure>
-        <img class="diagram" src="slirp.png" width="1800" height="1117"
+        <img class="diagram" src="/blog/docker-networking-v4/slirp.png" width="1800" height="1117"
           style="max-width: 100%; height: auto;"
           alt="How vpnkit forwards container traffic through host sockets so it can traverse the VPN.">
       </figure>
@@ -143,7 +123,7 @@
         or read
         <a href="https://dl.acm.org/doi/10.1145/3747525">Functional Networking for Millions of Docker Desktops</a> experience report at ICFP.</p>
 
-      <h2>Software (still) needs humans</h2>
+      <h2 id="s2">Software (still) needs humans</h2>
 
       <p>Pre AI it was especially important to consider how familiar the specific humans are with the relevant languages and tooling. For example I knew a lot of unix patterns and pitfalls so was adept at sidestepping them. Windows was a new world and it's taken me a while to internalize named pipes, reparse points, paths with \?? and lots of other stuff.</p>
 
@@ -159,7 +139,7 @@
       <p>Meanwhile the standard language at Docker had been Go ever since Solomon's big rewrite from python. We began (in the background) to seriously consider switching.
         Guillaume Rose made a great prototype of a Go vpnkit using google's gvisor netstack which evolved into the third version of Docker Desktop's network stack.</p>
 
-      <h2>networking v3: gvisor</h2>
+      <h2 id="s3">networking v3: gvisor</h2>
 
       <p>Switching tcpip implementations gets easier with time. Also Google's version is high quality and we only found
         <a href="https://github.com/gvisor/gvisor/issues/10243">one weird bug</a>
@@ -170,15 +150,15 @@
 
         <p>The gvisor implementation was stable and fast, but could we do better? </p>
 
-      <h2>networking v4: this time with AI</h2>
+      <h2 id="s4">networking v4: this time with AI</h2>
 
       <p>AI now allows us to be even more ambitious, to maintain more code with fewer people.
         AI allows us to specialise our code much more to our specific use-cases, which include
         both running developer containers and now also running untrusted AI agents
 (see <a href="https://www.docker.com/products/docker-sandboxes/">Docker Sandboxes</a>).
-        AI is also great at setting up and running experiments, measuring, profiling, and tweaking (just ask your agent to run an &quot;eval&quot;: they love doing that). 
+        AI is also great at setting up and running experiments, measuring, profiling, and tweaking (just ask your agent to run an &quot;eval&quot;: they love doing that).
        </p>
-       <p>We 
+       <p>We
 <a href="https://lnkd.in/p/eRmpsG5X">built our own VMM</a>
  from the ground up, optimizing for
        our specific use-cases (see the <a href="https://www.docker.com/blog/announcing-docker-vmm-ga/">performance measurements on the Docker Blog</a>)
@@ -198,6 +178,8 @@ and
         and try <code>apk add</code> or <code>apt-get install</code> some packages, or run an <code>iperf3 -s</code> server on
         your host and connect to it from a container with <code>iperf3 -c host.docker.internal -R</code>.</p>
 
-    </div>
-  </body>
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+</body>
 </html>

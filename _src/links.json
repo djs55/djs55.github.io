@@ -1,0 +1,96 @@
+[
+  {
+    "date": "2026-01-01",
+    "title": "Hello World with Gaussian Splats",
+    "url": "/splats/",
+    "summary": "An interactive 3D Gaussian splat viewer showing a scene reconstructed from a photo using Apple's <a href=\"https://github.com/apple/ml-sharp\">ml-sharp</a> library."
+  },
+  {
+    "date": "2023-08-17",
+    "title": "Summary of performance improvements in Docker Desktop 4.22",
+    "url": "https://www.docker.com/blog/unleash-docker-desktop-4-22-rapid-development/",
+    "summary": "Improved networking performance, faster builds, lower memory usage and a &quot;Resource Saver&quot; mode."
+  },
+  {
+    "date": "2023-07-06",
+    "title": "Summary of improvements in Docker Desktop 4.12",
+    "url": "https://www.docker.com/blog/docker-desktop-4-21/",
+    "summary": "Support for Wasm, better support for Rust, startup is much faster and there's a new UI to show builds.",
+    "rss_title": "Summary of improvements in Docker Desktop 4.21"
+  },
+  {
+    "date": "2022-04-18",
+    "title": "Dockershim not needed: Docker Desktop with Kubernetes 1.24+",
+    "url": "https://www.docker.com/blog/dockershim-not-needed-docker-desktop-with-kubernetes-1-24/",
+    "summary": "Lots of people have been asking us about the removal of a component called \"dockershim\" from upstream Kubernetes and how this will affect Docker Desktop. <strong>It won't affect anyone at all.</strong>"
+  },
+  {
+    "date": "2022-01-25",
+    "title": "How Docker Desktop Networking works under the hood",
+    "url": "https://www.docker.com/blog/how-docker-desktop-networking-works-under-the-hood/",
+    "summary": "All about the Unikernel-inspired userspace networking stack that connects containers to the outside world in Docker Desktop."
+  },
+  {
+    "date": "2020-11-29",
+    "title": "Early Docker build demonstrates incoming Apple Silicon support",
+    "url": "https://appleinsider.com/articles/20/11/29/early-docker-build-demonstrates-incoming-apple-silicon-support",
+    "summary": "An appleinsider post by Malcolm Owen based on my screenshot of an early Docker Desktop build running on Apple Silicon."
+  },
+  {
+    "date": "2020-01-17",
+    "title": "Capturing logs in Docker Desktop",
+    "url": "https://www.docker.com/blog/capturing-logs-in-docker-desktop/",
+    "summary": "A deep-dive into how the logging system works, joint work with <a href=\"http://www.skjegstad.com/\">Magnus Skjegstad</a>"
+  },
+  {
+    "date": "2019-12-12",
+    "title": "New Filesharing Implementation in Docker Desktop Windows improves inner loop UX",
+    "url": "https://www.docker.com/blog/new-filesharing-implementation-in-docker-desktop-windows/",
+    "summary": "We replaced a complex SMB/CIFS based implementation with a FUSE+VSOCK-based one, to increase reliability and performance.",
+    "rss_title": "New Filesharing Implementation in Docker Desktop Windows"
+  },
+  {
+    "date": "2019-02-25",
+    "title": "Addressing Time Drift in Docker for Mac",
+    "url": "https://www.docker.com/blog/addressing-time-drift-in-docker-desktop-for-mac/",
+    "summary": "Discusses time sync between the LinuxKit VM and the host."
+  },
+  {
+    "date": "2016-09-20",
+    "title": "macOS Sierra 10.12 release notes",
+    "url": "https://support.apple.com/en-us/103424",
+    "summary": "Apple's release notes for macOS Sierra 10.12, which includes a fix for CVE-2016-4739 affecting mDNSResponder, joint work with <a href=\"http://www.skjegstad.com/\">Magnus Skjegstad</a> and <a href=\"https://anil.recoil.org/\">Anil Madhavapeddy</a>."
+  },
+  {
+    "date": "2015-02-18",
+    "title": "Why we use OPAM for XenServer development",
+    "url": "https://opam.ocaml.org/blog/opam-in-xenserver/",
+    "summary": "Describing how XenServer development benefits from the new OCaml package manager, OPAM."
+  },
+  {
+    "date": "2014-12-02",
+    "title": "Architecture of the \"xapi toolstack\" for Xen",
+    "url": "https://xapi-project.github.io/getting-started/architecture.html",
+    "summary": "A high-level overview of the the &quot;xapi toolstack&quot; which supports clusters, shared storage with live migration, HA etc.",
+    "rss_description": "A high-level overview of the \"xapi toolstack\" which supports clusters, shared storage with live migration, HA etc."
+  },
+  {
+    "date": "2014-07-21",
+    "title": "Using Irmin to add fault-tolerance to the Xenstore database",
+    "url": "https://mirage.io/blog/introducing-irmin-in-xenstore",
+    "summary": "Xenstore is a critical component needed by hosts running the Xen hypervisor. We can use Irmin to add extra fault-tolerance."
+  },
+  {
+    "date": "2013-07-07",
+    "title": "Ceph and libvirt technology preview",
+    "url": "https://wiki.xenproject.org/index.php?title=Ceph_and_libvirt_technology_preview",
+    "summary": "Experimental packages which added support for libvirt and Ceph to XenServer.",
+    "suffix": " (with XenServer)"
+  },
+  {
+    "date": "2012-09-12",
+    "title": "Building a \"Xenstore stub domain\" with MirageOS",
+    "url": "https://mirage.io/blog/xenstore-stub-domain",
+    "summary": "Using MirageOS to harden a critical service called \"xenstore\", required by the Xen hypervisor."
+  }
+]

@@ -1,56 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Patch queues and agents - Dave Scott</title>
-    <meta name="description" content="How important is upstreaming that patch? Less important than it used to be. Is it worth the hassle?">
-    <meta name="author" content="Dave Scott">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://djs55.github.io/everyone-hates-patch-queues/">
-    <meta property="og:title" content="Everyone hates patch queues (but should they?)">
-    <meta property="og:description" content="How important is upstreaming that patch? Less important than it used to be. Is it worth the hassle?">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://djs55.github.io/everyone-hates-patch-queues/">
-    <meta name="twitter:title" content="Everyone hates patch queues (but should they?)">
-    <meta name="twitter:description" content="How important is upstreaming that patch? Less important than it used to be. Is it worth the hassle?">
-
-    <link rel="icon" href="/favicon.ico">
-    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
-
-    <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
-    <link rel="stylesheet" href="/theme.css" />
-    <script src="/theme.js"></script>
-  </head>
-
-  <body class="terminal">
-
-    <div class="container">
-      <div class="terminal-nav">
-        <header class="terminal-logo">
-          <div class="logo terminal-prompt"><a href="/" class="no-style">Dave Scott</a></div>
-        </header>
-      <nav class="terminal-menu">
-        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-          <li><a href="/" class="menu-item"><span>Home</span></a><meta property="position"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/blog.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a><meta property="position" content="1"></li>
-          <li property="itemListElement" typeof="ListItem"><a href="/research.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Research</span></a><meta property="position" content="2"></li>
-          <li><button type="button" class="theme-toggle" id="theme">theme: auto</button></li>
-        </ul>
-      </nav>
-    </div><p
-
-    <div class="container">
-      <h1>Everyone hates patch queues</h1>
-
-      <p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/everyone-hates-patch-queues/">
+<meta property="og:url" content="https://dave.recoil.org/everyone-hates-patch-queues/">
+<meta property="og:title" content="Everyone hates patch queues · Dave Scott">
+<meta property="og:type" content="article">
+<title>Everyone hates patch queues · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="In the dark days before 2026 the standard advice was to avoid forking open-source projects: maybe a temporary patch is ok, but don&#x27;t let it linger! Watch out or you&#x27;ll get stuck in everlasting maintenance hell! I guess you&#x27;d better get reading git send email">
+<meta property="og:description" content="In the dark days before 2026 the standard advice was to avoid forking open-source projects: maybe a temporary patch is ok, but don&#x27;t let it linger! Watch out or you&#x27;ll get stuck in everlasting maintenance hell! I guess you&#x27;d better get reading git send email">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
+<aside><small>On this page</small><a href="#s0">Anecdote: massive kernel patch queues</a><a href="#s1">But now in 2026 we have new tools</a><a href="#s2">What next?</a><a href="#s3">Footnote</a></aside>
+<article>
+<time>15 August 2026 · Dave Scott</time>
+<h1>Everyone hates patch queues</h1>
+<p>
         In the dark days before 2026 the standard advice was to avoid forking open-source
 	projects: maybe a temporary patch is ok, but don't let it linger!
 	Watch out or you'll get
@@ -58,7 +39,7 @@
 	<a href="https://git-scm.com/docs/git-send-email">git send email</a>
       </p>
 
-      <h1>Anecdote: massive kernel patch queues</h1>
+      <h2 id="s0">Anecdote: massive kernel patch queues</h2>
       <p>I worked on
       <a href="https://www.xenserver.com/">XenServer</a>:
       a distribution of the Xen hypervisor which runs on-prem VMs
@@ -78,7 +59,7 @@
       The Xen project pioneered the technique of &quot;paravirtualizing&quot; Linux where Linux was patched to be fully
       aware that it was running under a hypervisor.
       The changes required were extensive. Everywhere Linux wanted to just do things
-      it needed to be ask permission first with 
+      it needed to be ask permission first with
       &quot;hypercalls&quot;. This manifested
       as a large (contentious!) patch queue.
       </p>
@@ -90,13 +71,13 @@
       term to task human engineers with discussing, reimplementing and upstreaming these patches.
       [ Also it's nice to offer things back to the community ]
       <p>
-      <p>In fact we considered the kernel patch queue as a physical manifestation of our <em>technical debt</em>, 
+      <p>In fact we considered the kernel patch queue as a physical manifestation of our <em>technical debt</em>,
       a burden that would consume resources we'd rather spend on making new features for our customers.</p>
       Although I've not worked there for years, I notice their patch queue
-      is a 
+      is a
       <a href="https://github.com/xenserver/kernel.spec/tree/1b607409c9bad8ad7d32117237f2cf0aeb025589/patches">very manageable size these days</a>: very nice.
       </p>
-      <h1> But now in 2026 we have new tools </h1>
+      <h2 id="s1"> But now in 2026 we have new tools </h2>
       <p>
       The cost of upstreaming patches is the same as it was: it requires asking (expert) humans to talk
       to other (expert) humans, ideally travelling to meet them at conferences to form bonds,
@@ -119,20 +100,22 @@
       the prompt rather than the code (how can you review all that code anyway?). A prompt with a branch
       which works -- an executable prototype -- would be even better.
       </p>
-      <h1>What next?</h1>
+      <h2 id="s2">What next?</h2>
       <p>
       It seems likely to me that the lower cost of maintenance will lead to an increase in the size of
       the average fork. If agents rebasing power keeps improving, a lot more people will never bother
       upstreaming. There'll be thousands of forks, with agents comparing them to each other and
       &quot;remixing&quot; each other's work. And this will be ok.
       </p>
-      <h1>Footnote</h1>
+      <h2 id="s3">Footnote</h2>
       <p>Xen runs device drivers in VMs which can have their privileges limited.
       This exposes lots of interesting bugs, like the time when the WiFi &quot;driver domain&quot;
       would receive a packet and crash because it would blatantly write memory it didn't allocate
       (... and which went unnoticed in a normal system because someone else had allocated it for themselves 🙈)
       </p>
 
-    </div>
-  </body>
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+</body>
 </html>
