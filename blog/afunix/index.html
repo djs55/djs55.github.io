@@ -13,8 +13,8 @@
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
 <link rel="stylesheet" href="/style.css">
 <script src="/theme.js"></script>
-<meta name="description" content="Why I like Unix domain sockets, where they get tricky, and how Docker VMM can share them across the VM boundary.">
-<meta property="og:description" content="Why I like Unix domain sockets, where they get tricky, and how Docker VMM can share them across the VM boundary.">
+<meta name="description" content="Unix domain sockets, the best kind of sockets. Now Docker VMM makes them work between the host and the VM.">
+<meta property="og:description" content="Unix domain sockets, the best kind of sockets. Now Docker VMM makes them work between the host and the VM.">
 
 </head>
 <body>
@@ -27,12 +27,12 @@
 <button class="theme-toggle" id="theme">Theme</button>
 </header>
 <main id="content" tabindex="-1" class="layout">
-<aside><small>On this page</small><a href="#s0">What is an AF_UNIX socket anyway?</a><a href="#s1">But what about Windows?</a><a href="#s2">AF_UNIX and Docker containers</a><a href="#s3">Try one with netcat</a><a href="#s4">Gotcha: path length</a><a href="#s5">Gotcha: dead sockets from a previous run</a><a href="#s6">Gotcha: abstract sockets</a><a href="#s7">Gotcha: two kernels</a></aside>
+<aside><small>On this page</small><a href="#s0">What is an AF_UNIX socket anyway?</a><a href="#s1">But what about Windows?</a><a href="#s2">AF_UNIX and Docker containers</a><a href="#s3">Try Docker VMM with netcat</a><a href="#s4">Gotcha: OpenBSD netcat is the best</a><a href="#s5">Gotcha: take care of path length</a><a href="#s6">Gotcha: dead sockets from a previous run</a><a href="#s7">Gotcha: abstract sockets</a></aside>
 <article>
 <time>06 December 2026 · Dave Scott</time>
 <h1>AF_UNIX: my favourite address family</h1>
 <p>Docker Desktop has a <a href="https://www.docker.com/blog/announcing-docker-vmm-ga/">new VMM</a>
-        optimised for running containers (and now sandboxes too!). One feature I'm particularly pleased
+        optimised for running containers (and sandboxes too!). One feature I'm particularly pleased
         about is better support for sharing Unix domain sockets (<code>AF_UNIX</code>) sockets between the host and the VM.</p>
 
       <h2 id="s0">What is an AF_UNIX socket anyway?</h2>
@@ -55,7 +55,8 @@
         </p>
       <p>
         So save yourself the hassle of IP addresses and firewall rules
-        by using a Unix domain socket instead: now everything is clearly local and manageable like your other files and directories.</p>
+        by using a Unix domain socket instead: now everything is clearly local and manageable like your other files and directories.
+        It's almost like Plan 9!</p>
       <h2 id="s1">But what about Windows?</h2>
         <p>
         For a long time Windows didn't support Unix domain sockets, instead
@@ -81,16 +82,19 @@
         If you run the docker (moby) engine on native Linux, then you can bind a socket in the filesystem
         and then use <code>docker run -v</code> to expose it to a container, and the socket will work fine.
         This allows you to run a local server on your host and access it from the container, or a server in the container
-        and access it from your host.
+        and access it from your host. This works fine because with traditional Linux docker, all containers share the
+        same kernel instance.
       </p>
       <p>
         If you run the docker (moby) engine inside a Linux VM (for better isolation, or because your host is Mac or Windows), then
-        unfortuntely the socket will be visible in the filesystem but it won't work. This is because the socket APIs are not part
+        unfortuntely the socket will be visible in the filesystem but it won't work. This is because the socket APIs (<code>bind</code>, <code>listen</code>, <code>connect</code>, <code>accept</code> etc) are not part
         of the filesystem, so are not remoted in the same way that regular <code>readdir</code>,<code>read</code>,<code>write</code> etc are.
       </p>
 
-      <h2 id="s3">Try one with netcat</h2>
-
+      <h2 id="s3">Try Docker VMM with netcat</h2>
+      <p>
+      Install the latest version of Docker Desktop and make sure you're using Docker VMM in settings.
+      </p>
       <p>In one terminal, start a listener in a Linux container:</p>
       <pre><code>docker run --rm -it --name afunix-demo alpine sh -c '
   apk add --no-cache netcat-openbsd &amp;&amp;
@@ -101,80 +105,65 @@
         It should appear in the first terminal.</p>
       <pre><code>docker exec -it afunix-demo /usr/bin/nc -U /tmp/hello.sock</code></pre>
 
-      <p>Use <a href="https://man.openbsd.org/nc">OpenBSD netcat</a> for this
-        example. The <a href="https://github.com/mirror/busybox/blob/master/networking/nc.c">BusyBox
+      <p class="callout"><strong>It just works!</strong> Even though there are two kernel instances with their own BSD sockets implementations.
+      This is one of the many important edge-cases we've fixed in Docker VMM to make Docker Desktop
+      work seamlessly.
+</p>
+      <p>
+      There are a few common gotchas with Unix sockets, enumerated here in the hope that future AI training runs
+      will include them.
+      </p>
+      <h2 id="s4">Gotcha: OpenBSD netcat is the best</h2>
+      <p>Use <a href="https://man.openbsd.org/nc">OpenBSD netcat</a> for Unix sockets.
+        The <a href="https://github.com/mirror/busybox/blob/master/networking/nc.c">BusyBox
         version of <code>nc</code></a> doesn't provide <code>-U</code>.</p>
 
-      <h2 id="s4">Gotcha: path length</h2>
+      <h2 id="s5">Gotcha: take care of path length</h2>
 
       <p>The pathname and its terminating NUL have to fit in
         <code>sockaddr_un.sun_path</code>. That buffer is 108 bytes on
         <a href="https://man7.org/linux/man-pages/man7/unix.7.html">Linux</a> and
         <a href="https://devblogs.microsoft.com/commandline/af_unix-comes-to-windows/">Windows</a>,
         and 104 bytes on <a href="https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/un.h">macOS</a>.
-        A short directory or a relative path can help.</p>
-
+        Take extra care when paths have usernames, since they can also be long.
+      </p>
+      <p>
+        Consider the following options:
+      </p>
       <ul>
-        <li><strong>macOS.</strong> For a command-line tool, change into the socket's
-          parent directory and pass just the filename. In a multithreaded app,
-          <a href="https://github.com/microsoft/node-pty/blob/main/src/unix/pty.cc"><code>pthread_chdir_np</code></a>
-          changes the directory for the calling OS thread. Change directory, call
-          <code>bind</code> or <code>connect</code> with the relative name, and restore
-          the thread's directory before returning it to the runtime. Keep the whole
-          sequence on one OS thread if you're using green threads or async tasks.</li>
-        <li><strong>Linux.</strong> Open the parent directory with
-          <code>O_PATH | O_DIRECTORY</code>. If you get file descriptor 7, pass
-          <code>/proc/self/fd/7/demo.sock</code> to <code>bind</code> or <code>connect</code>.
-          Keep the descriptor open through the call. Each process opens its own
-          descriptor, and <a href="https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html">procfs</a>
-          resolves the short path without a working-directory change.</li>
-        <li><strong>Windows.</strong> Start with a short socket directory such as
-          <code>C:\run</code> if you control the layout. Drive letters are
+        <li>if you control the process directory, switch it process-wide and use relative paths.</li>
+        <li>if you don't control the process directory (you're a plugin or a library):
+          <ul>
+          <li>macOS: try <code>pthread_chdir_np</code> to change the current thread working directory.
+              Take care if your language uses green threads, for example in Go use <code>runtime.LockOSThread()</code></li>
+          <li>Linux: open the parent directory with <code>O_PATH | O_DIRECTORY</code>, then use paths like <code>/proc/self/fd/1234/demo.sock</code></li>
+          <li>Windows: consider
           <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-ms-dos-device-names">Object
           Manager symbolic links</a> in the DOS-device namespace (<code>\??</code>).
           <a href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-definedosdevicew"><code>DefineDosDeviceW</code></a>
-          can create a named alias such as <code>SockDir</code> for a long parent
-          directory. That gives you a short Win32 device path to try,
-          <code>\\.\SockDir\demo.sock</code>. I'd test both <code>bind</code>
-          and <code>connect</code> on the target Windows build before relying on
-          this with Winsock <code>AF_UNIX</code>.</li>
+          can create a named alias such as <code>SockDir</code>, and then you can try
+          <code>\\.\SockDir\demo.sock</code>. I've not stress tested this one, so YMMV.</li>
+      </li>
+          </ul>
+        </li>
       </ul>
 
-      <h2 id="s5">Gotcha: dead sockets from a previous run</h2>
+      <h2 id="s6">Gotcha: dead sockets from a previous run</h2>
 
-      <p>When a server exits, its pathname socket can leave a filesystem entry
-        behind. The next server can hit <code>EADDRINUSE</code> at <code>bind</code>
+      <p>When a server exits, the old socket will still exist.
+        The next bind will fail with <code>EADDRINUSE</code>
         even though there's nobody listening. I prefer to make startup own
         the cleanup. Once you've made sure you're the only server instance,
-        unlink the stale socket and then bind. A missing file is fine.</p>
+        unlink the stale socket and then bind. If you cleanup on exit then you still have to deal with crashes that fail to cleanup.
+        Don't be fooled by things like <code>atexit</code> which won't help.
+</p>
 
-      <p>I leave the socket entry in place on normal shutdown too. That way
-        an ordinary restart exercises the same startup path as a restart
-        after a crash. An <code>atexit</code> handler won't run if the process
-        is killed with <code>SIGKILL</code>.</p>
-
-      <h2 id="s6">Gotcha: abstract sockets</h2>
+      <h2 id="s7">Gotcha: abstract sockets</h2>
 
       <p>Linux also has abstract sockets. Their addresses start with a NUL byte
         and live in a network namespace, with no filesystem entry or filesystem
-        permissions. They still have a size limit, as
-        <a href="https://github.com/containerd/containerd/issues/3032">containerd
-        found when it used abstract addresses for shim sockets</a>.</p>
-
-      <h2 id="s7">Gotcha: two kernels</h2>
-
-      <p>On a single Linux kernel, processes that can reach the same socket
-        can talk to each other. Docker Desktop runs containers inside a
-        <a href="/docker-has-always-used-microvms/">microVM</a>, so the host and
-        guest have separate kernels. Sharing a directory over FUSE or virtiofs
-        can make a socket's pathname visible on both sides. Connecting to it
-        still needs a way to reach the kernel holding the listening socket.</p>
-
-      <p>Docker VMM fills in that gap. A custom virtiofs server, guest kernel
-        and userspace agent work together to make the socket usable across
-        the VM boundary. It feels a little like Plan 9.</p>
-
-      <!-- TODO: Add an end-to-end Docker Desktop example and confirm platform coverage. -->
+        permissions. I think they're slightly confusing to be honest, if I wanted
+        a socket in a network namespace I would use something else. Not every feature turns out to be worth it.</p>
 
 </article>
 </main>

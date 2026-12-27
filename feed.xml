@@ -12,7 +12,7 @@
       <link>https://dave.recoil.org/blog/afunix/</link>
       <guid>https://dave.recoil.org/blog/afunix/</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Why I like Unix domain sockets, where they get tricky, and how Docker VMM can share them across the VM boundary.</description>
+      <description>Unix domain sockets, the best kind of sockets. Now Docker VMM makes them work between the host and the VM.</description>
     </item>
 
     <item>
