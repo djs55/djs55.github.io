@@ -126,6 +126,8 @@ article figcaption,article center{font:15px/1.55 system-ui;color:var(--muted)}
 article section{padding:0;border:0}
 article section h2{display:block}
 article blockquote{margin:1em 0;padding-left:1em;border-left:2px solid var(--line)}
+article .callout{margin:1.5em 0;padding:.8em 1em;background:color-mix(in srgb,var(--blue) 7%,transparent);border-left:3px solid var(--blue)}
+article .callout strong{display:block;color:var(--blue);font-size:1.2em;margin-bottom:.2em}
 .layout:has(>article:only-child){display:block;max-width:680px;margin:auto}
 .layout:has(article) aside{max-height:85vh;overflow:auto}
 article table{display:block;overflow:auto;font-size:16px}

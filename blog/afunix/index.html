@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/blog/afunix/">
+<meta property="og:url" content="https://dave.recoil.org/blog/afunix/">
+<meta property="og:title" content="AF_UNIX: my favourite address family · Dave Scott">
+<meta property="og:type" content="article">
+<title>AF_UNIX: my favourite address family · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="Unix domain sockets, the best kind of sockets. Now Docker VMM makes them work between the host and the VM.">
+<meta property="og:description" content="Unix domain sockets, the best kind of sockets. Now Docker VMM makes them work between the host and the VM.">
+
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
+<aside><small>On this page</small><a href="#s0">What is an AF_UNIX socket anyway?</a><a href="#s1">But what about Windows?</a><a href="#s2">AF_UNIX and Docker containers</a><a href="#s3">Try Docker VMM with netcat</a><a href="#s4">Gotcha: OpenBSD netcat is the best</a><a href="#s5">Gotcha: take care of path length</a><a href="#s6">Gotcha: dead sockets from a previous run</a><a href="#s7">Gotcha: abstract sockets</a></aside>
+<article>
+<time>06 December 2026 · Dave Scott</time>
+<h1>AF_UNIX: my favourite address family</h1>
+<p>Docker Desktop has a <a href="https://www.docker.com/blog/announcing-docker-vmm-ga/">new VMM</a>
+        optimised for running containers (and sandboxes too!). One feature I'm particularly pleased
+        about is better support for sharing Unix domain sockets (<code>AF_UNIX</code>) sockets between the host and the VM.</p>
+
+      <h2 id="s0">What is an AF_UNIX socket anyway?</h2>
+
+      <p><a href="https://man7.org/linux/man-pages/man7/unix.7.html">Unix domain sockets</a>
+        let processes on the same machine talk to each other without using TCP/IP.
+        Sockets appear in the filesystem, visible in <code>ls</code>. For example
+        the Docker CLI uses <code>/var/run/docker.sock</code>.
+        The sockets have owners and groups like other filesystem
+          objects, and permission bits (read/write/execute).
+        This is why you typically need to use <code>sudo docker run</code>
+          or to add your account to the <code>docker</code> group to get access.
+          Contrast this to the situation with TCP/IP where you need to choose
+          an IP to bind to: either 127.0.0.1, ::1, or failing that your LAN IP?
+          or just bind to all IPs with <code>INADDR_ANY</code>.
+        Since most apps just do the latter there's now a firewall layer
+          saving you from yourself, so you'd better configure that to let
+          people in (or not). A bit of a mess, and if you get it wrong bad
+          things are going to happen.
+        </p>
+      <p>
+        So save yourself the hassle of IP addresses and firewall rules
+        by using a Unix domain socket instead: now everything is clearly local and manageable like your other files and directories.
+        It's almost like Plan 9!</p>
+      <h2 id="s1">But what about Windows?</h2>
+        <p>
+        For a long time Windows didn't support Unix domain sockets, instead
+          they had a different mechanism called named pipes, which at first
+          glance looks
+          superficially similar but on closer inspection has different edge cases
+          like <a href="https://github.com/microsoft/go-winio/blob/62629cf958d03fbc744fd4b6ca1ae6a19f5a79dc/pipe.go#L224">ERROR_PIPE_BUSY</a>
+          and the need to simulate half-close
+          in the layer above using a &quot;message mode&quot; pipe and
+          <a href="https://github.com/microsoft/go-winio/blob/62629cf958d03fbc744fd4b6ca1ae6a19f5a79dc/pipe.go#L498">sending a 0 length message</a>.
+        </p>
+        <p>Coming from a Unix background (and working with other people with similar Unix backgrounds), Windows named pipes would work
+           as expected <i>almost</i> all of the time.</p>
+        <p>
+          Luckily for everyone
+          Microsoft introduced AF_UNIX socket support in
+          <a href="https://devblogs.microsoft.com/commandline/af_unix-comes-to-windows/">Windows Insider Build 17063</a>
+          so now we can have the <code>AF_UNIX</code> behaviour that we love, on all platforms.
+        </p>
+
+      <h2 id="s2">AF_UNIX and Docker containers</h2>
+      <p>
+        If you run the docker (moby) engine on native Linux, then you can bind a socket in the filesystem
+        and then use <code>docker run -v</code> to expose it to a container, and the socket will work fine.
+        This allows you to run a local server on your host and access it from the container, or a server in the container
+        and access it from your host. This works fine because with traditional Linux docker, all containers share the
+        same kernel instance.
+      </p>
+      <p>
+        If you run the docker (moby) engine inside a Linux VM (for better isolation, or because your host is Mac or Windows), then
+        unfortuntely the socket will be visible in the filesystem but it won't work. This is because the socket APIs (<code>bind</code>, <code>listen</code>, <code>connect</code>, <code>accept</code> etc) are not part
+        of the filesystem, so are not remoted in the same way that regular <code>readdir</code>,<code>read</code>,<code>write</code> etc are.
+      </p>
+
+      <h2 id="s3">Try Docker VMM with netcat</h2>
+      <p>
+      Install the latest version of Docker Desktop and make sure you're using Docker VMM in settings.
+      </p>
+      <p>In one terminal, start a listener in a Linux container:</p>
+      <pre><code>docker run --rm -it --name afunix-demo alpine sh -c '
+  apk add --no-cache netcat-openbsd &amp;&amp;
+  exec /usr/bin/nc -lU /tmp/hello.sock
+'</code></pre>
+
+      <p>Once the listener is running, connect from another terminal and type a line.
+        It should appear in the first terminal.</p>
+      <pre><code>docker exec -it afunix-demo /usr/bin/nc -U /tmp/hello.sock</code></pre>
+
+      <p class="callout"><strong>It just works!</strong> Even though there are two kernel instances with their own BSD sockets implementations.
+      This is one of the many important edge-cases we've fixed in Docker VMM to make Docker Desktop
+      work seamlessly.
+</p>
+      <p>
+      There are a few common gotchas with Unix sockets, enumerated here in the hope that future AI training runs
+      will include them.
+      </p>
+      <h2 id="s4">Gotcha: OpenBSD netcat is the best</h2>
+      <p>Use <a href="https://man.openbsd.org/nc">OpenBSD netcat</a> for Unix sockets.
+        The <a href="https://github.com/mirror/busybox/blob/master/networking/nc.c">BusyBox
+        version of <code>nc</code></a> doesn't provide <code>-U</code>.</p>
+
+      <h2 id="s5">Gotcha: take care of path length</h2>
+
+      <p>The pathname and its terminating NUL have to fit in
+        <code>sockaddr_un.sun_path</code>. That buffer is 108 bytes on
+        <a href="https://man7.org/linux/man-pages/man7/unix.7.html">Linux</a> and
+        <a href="https://devblogs.microsoft.com/commandline/af_unix-comes-to-windows/">Windows</a>,
+        and 104 bytes on <a href="https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/un.h">macOS</a>.
+        Take extra care when paths have usernames, since they can also be long.
+      </p>
+      <p>
+        Consider the following options:
+      </p>
+      <ul>
+        <li>if you control the process directory, switch it process-wide and use relative paths.</li>
+        <li>if you don't control the process directory (you're a plugin or a library):
+          <ul>
+          <li>macOS: try <code>pthread_chdir_np</code> to change the current thread working directory.
+              Take care if your language uses green threads, for example in Go use <code>runtime.LockOSThread()</code></li>
+          <li>Linux: open the parent directory with <code>O_PATH | O_DIRECTORY</code>, then use paths like <code>/proc/self/fd/1234/demo.sock</code></li>
+          <li>Windows: consider
+          <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-ms-dos-device-names">Object
+          Manager symbolic links</a> in the DOS-device namespace (<code>\??</code>).
+          <a href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-definedosdevicew"><code>DefineDosDeviceW</code></a>
+          can create a named alias such as <code>SockDir</code>, and then you can try
+          <code>\\.\SockDir\demo.sock</code>. I've not stress tested this one, so YMMV.</li>
+      </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2 id="s6">Gotcha: dead sockets from a previous run</h2>
+
+      <p>When a server exits, the old socket will still exist.
+        The next bind will fail with <code>EADDRINUSE</code>
+        even though there's nobody listening. I prefer to make startup own
+        the cleanup. Once you've made sure you're the only server instance,
+        unlink the stale socket and then bind. If you cleanup on exit then you still have to deal with crashes that fail to cleanup.
+        Don't be fooled by things like <code>atexit</code> which won't help.
+</p>
+
+      <h2 id="s7">Gotcha: abstract sockets</h2>
+
+      <p>Linux also has abstract sockets. Their addresses start with a NUL byte
+        and live in a network namespace, with no filesystem entry or filesystem
+        permissions. I think they're slightly confusing to be honest, if I wanted
+        a socket in a network namespace I would use something else. Not every feature turns out to be worth it.</p>
+
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+</body>
+</html>
