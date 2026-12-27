@@ -148,7 +148,7 @@ def build():
     posts.sort(key=lambda p: p['when'], reverse=True)
     recent = '\n'.join(
         f'<a class="row" href="{escape(p["url"])}"><time>{p["date"]}</time><span>{escape(p["title"])}</span></a>'
-        for p in posts[:3])
+        for p in posts[:5])
     description = 'Dave Scott works on Docker, bringing the benefits of containers to developers everywhere.'
     home_head = (f'<meta name="description" content="{description}">\n'
                  f'<meta property="og:description" content="{description}">')
