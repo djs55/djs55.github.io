@@ -139,4 +139,6 @@ nc -lU /tmp/afunix/hello.sock</code></pre>
       <p>Linux also has abstract sockets. Their addresses start with a NUL byte
         and live in a network namespace, with no filesystem entry or filesystem
         permissions. I think they're slightly confusing to be honest, if I wanted
-        a socket in a network namespace I would use something else. Not every feature turns out to be worth it.</p>
+        a socket in a network namespace I would use something else. Not every feature turns out to be worth it.
+        If you're still not convinced check out <a href="https://nvd.nist.gov/vuln/detail/cve-2020-15257">CVE-2020-15257</a>.
+</p>
