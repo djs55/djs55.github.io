@@ -95,17 +95,22 @@
       <p>
       Install the latest version of Docker Desktop and make sure you're using Docker VMM in settings.
       </p>
-      <p>In one terminal, start a listener in a Linux container:</p>
-      <pre><code>docker run --rm -it --name afunix-demo alpine sh -c '
+      <p>In one terminal on your Mac, start a listener on a socket in a directory you can share with containers.
+        macOS ships a BSD <code>nc</code> which supports <code>-U</code>:</p>
+      <pre><code>mkdir -p /tmp/afunix
+nc -lU /tmp/afunix/hello.sock</code></pre>
+
+      <p>In a second terminal, bind-mount that directory into a Linux container and connect to the socket:</p>
+      <pre><code>docker run --rm -it -v /tmp/afunix:/tmp/afunix alpine sh -c '
   apk add --no-cache netcat-openbsd &amp;&amp;
-  exec /usr/bin/nc -lU /tmp/hello.sock
+  nc -U /tmp/afunix/hello.sock
 '</code></pre>
 
-      <p>Once the listener is running, connect from another terminal and type a line.
-        It should appear in the first terminal.</p>
-      <pre><code>docker exec -it afunix-demo /usr/bin/nc -U /tmp/hello.sock</code></pre>
+      <p>Type a line in either terminal and it appears in the other one. Press Ctrl-C in the container to disconnect, and the listener on the Mac exits too.</p>
+      <img src="/blog/afunix/afunix-demo.gif" width="732" height="515"
+        alt="Two terminals, one above the other. At the top, the macOS host runs nc -lU /tmp/afunix/hello.sock. Below, a Linux container mounts /tmp/afunix and connects with nc -U. Each side's message appears in the other terminal.">
 
-      <p class="callout"><strong>It just works!</strong> Even though there are two kernel instances with their own BSD sockets implementations.
+      <p class="callout"><strong>It just works!</strong> The Mac and the Linux VM each have their own kernel, with its own BSD sockets implementation, but they share the same socket file.
       This is one of the many important edge-cases we've fixed in Docker VMM to make Docker Desktop
       work seamlessly.
 </p>
