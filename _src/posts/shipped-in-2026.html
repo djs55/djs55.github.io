@@ -1,9 +1,6 @@
 date = "2026-12-31"
 title = "Shipped in 2026"
 summary = "Four Docker features and one article I'm particularly proud of shipping this year."
-head = """<style>
-article .pending-shot {border:1px dashed var(--muted);background:var(--wash);padding:2em;text-align:center}
-</style>"""
 ---
 <p>2026 has been a really interesting (and strange) year! It was great to be able to fix a bunch of old bugs
 and fill in some obviously missing features that we really couldn't afford to look at before.
@@ -43,9 +40,9 @@ Although sockets appear in the filesystem, the actual kernel implementation of <
 <p>
 Docker VMM now <a href="/blog/afunix/">forwards Unix domain sockets transparently</a>,
 so I can leave a service running on my Mac and talk to it from a Linux container.</p>
-<figure class="pending-shot">
-  <!-- Replace with <img src="afunix.png" alt="A line sent from a Linux container appears in the Mac terminal listening on the shared Unix socket."> -->
-  <figcaption>Screenshot to add · Two terminals showing a message crossing a shared Unix socket from a container to the Mac.</figcaption>
+<figure>
+  <img src="/blog/afunix/afunix-demo.gif" width="732" height="515" loading="lazy"
+    alt="Two terminals show messages passing both ways between a Mac and a Linux container over the same Unix domain socket.">
 </figure>
 
 <h2 id="monitor">4. A monitor for microVMs</h2>

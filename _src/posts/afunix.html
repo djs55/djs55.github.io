@@ -68,11 +68,11 @@ summary = "Unix domain sockets, the best kind of sockets. Now Docker VMM makes t
       </p>
       <p>In one terminal on your Mac, start a listener on a socket in a directory you can share with containers.
         macOS ships a BSD <code>nc</code> which supports <code>-U</code>:</p>
-      <pre><code>mkdir -p /tmp/afunix
+      <pre data-copy="command"><code>mkdir -p /tmp/afunix
 nc -lU /tmp/afunix/hello.sock</code></pre>
 
       <p>In a second terminal, bind-mount that directory into a Linux container and connect to the socket:</p>
-      <pre><code>docker run --rm -it -v /tmp/afunix:/tmp/afunix alpine sh -c '
+      <pre data-copy="command"><code>docker run --rm -it -v /tmp/afunix:/tmp/afunix alpine sh -c '
   apk add --no-cache netcat-openbsd &amp;&amp;
   nc -U /tmp/afunix/hello.sock
 '</code></pre>

@@ -15,9 +15,7 @@
 <script src="/theme.js"></script>
 <meta name="description" content="Four Docker features and one article I&#x27;m particularly proud of shipping this year.">
 <meta property="og:description" content="Four Docker features and one article I&#x27;m particularly proud of shipping this year.">
-<style>
-article .pending-shot {border:1px dashed var(--muted);background:var(--wash);padding:2em;text-align:center}
-</style>
+
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -71,9 +69,9 @@ Although sockets appear in the filesystem, the actual kernel implementation of <
 <p>
 Docker VMM now <a href="/blog/afunix/">forwards Unix domain sockets transparently</a>,
 so I can leave a service running on my Mac and talk to it from a Linux container.</p>
-<figure class="pending-shot">
-  <!-- Replace with <img src="afunix.png" alt="A line sent from a Linux container appears in the Mac terminal listening on the shared Unix socket."> -->
-  <figcaption>Screenshot to add · Two terminals showing a message crossing a shared Unix socket from a container to the Mac.</figcaption>
+<figure>
+  <img src="/blog/afunix/afunix-demo.gif" width="732" height="515" loading="lazy"
+    alt="Two terminals show messages passing both ways between a Mac and a Linux container over the same Unix domain socket.">
 </figure>
 
 <h2 id="monitor">4. A monitor for microVMs</h2>
