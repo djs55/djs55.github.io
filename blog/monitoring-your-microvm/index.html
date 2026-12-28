@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/blog/monitoring-your-microvm/">
+<meta property="og:url" content="https://dave.recoil.org/blog/monitoring-your-microvm/">
+<meta property="og:title" content="Monitoring your microVM · Dave Scott">
+<meta property="og:type" content="article">
+<title>Monitoring your microVM · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="AI agents are great at fixing broken machines. But what if the microVM running the AI is itself broken? You need Docker Sandboxes new diagnostics UI">
+<meta property="og:description" content="AI agents are great at fixing broken machines. But what if the microVM running the AI is itself broken? You need Docker Sandboxes new diagnostics UI">
+
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
+<aside><small>On this page</small><a href="#s0">What&#x27;s using the CPU?</a><a href="#s1">Where has my disk space gone?</a><a href="#s2">Why is my network not working?</a></aside>
+<article>
+<time>27 December 2026 · Dave Scott</time>
+<h1>Monitoring your microVM</h1>
+<p>
+AI agents are great at fixing broken Linux VMs. But what do you do when your Linux VM is broken and the AI agent doesn't work?
+This is where Docker Sandboxes' new low-level diagnostics UI comes to the rescue:
+</p>
+<p>
+In <code>sbx 0.57.0</code>
+<ul>
+<li>on Linux run <code>/usr/libexec/docker-docklet monitor</code></li>
+<li>on Mac run <code>TBD</code></li>
+<li>on Windows run <code>TBD</code></li>
+</ul>
+</p>
+<h2 id="s0">What's using the CPU?</h2>
+<p>
+The monitor shows the process tree in each VM, processes can be introspected (e.g. to check for file descriptors),
+errant processes can be killed.
+  TBD: screenshot of Mac process list and then screenshot of the Get Info dialog
+</p>
+<p>
+Look a bit deeper by requesting a CPU profile and seeing a flamegraph:
+  TBD: screenshot of flamegraph
+</p>
+<h2 id="s1">Where has my disk space gone?</h2>
+<p>
+The monitor shows the space usage in a 2D map, showing what you can delete for biggest results.
+Space is freed on the host by TRIM as usual.
+  TBD: screenshot
+</p>
+<h2 id="s2">Why is my network not working?</h2>
+<p>
+The monitor can capture all the traffic entering or leaving the VM in pcap format and hand it to Wireshark.
+  TBD: screenshot
+</p>
+
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+</body>
+</html>

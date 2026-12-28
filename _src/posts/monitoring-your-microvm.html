@@ -1,0 +1,37 @@
+date = "2026-12-27"
+title = "Monitoring your microVM"
+summary = "AI agents are great at fixing broken machines. But what if the microVM running the AI is itself broken? You need Docker Sandboxes new diagnostics UI"
+---
+<p>
+AI agents are great at fixing broken Linux VMs. But what do you do when your Linux VM is broken and the AI agent doesn't work?
+This is where Docker Sandboxes' new low-level diagnostics UI comes to the rescue:
+</p>
+<p>
+In <code>sbx 0.57.0</code>
+<ul>
+<li>on Linux run <code>/usr/libexec/docker-docklet monitor</code></li>
+<li>on Mac run <code>TBD</code></li>
+<li>on Windows run <code>TBD</code></li>
+</ul>
+</p>
+<h2>What's using the CPU?</h2>
+<p>
+The monitor shows the process tree in each VM, processes can be introspected (e.g. to check for file descriptors),
+errant processes can be killed.
+  TBD: screenshot of Mac process list and then screenshot of the Get Info dialog
+</p>
+<p>
+Look a bit deeper by requesting a CPU profile and seeing a flamegraph:
+  TBD: screenshot of flamegraph
+</p>
+<h2>Where has my disk space gone?</h2>
+<p>
+The monitor shows the space usage in a 2D map, showing what you can delete for biggest results.
+Space is freed on the host by TRIM as usual.
+  TBD: screenshot
+</p>
+<h2>Why is my network not working?</h2>
+<p>
+The monitor can capture all the traffic entering or leaving the VM in pcap format and hand it to Wireshark.
+  TBD: screenshot
+</p>
