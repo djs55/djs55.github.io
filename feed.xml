@@ -8,6 +8,14 @@
     <atom:link href="https://dave.recoil.org/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
+      <title>Shipped in 2026</title>
+      <link>https://dave.recoil.org/blog/shipped-in-2026/</link>
+      <guid>https://dave.recoil.org/blog/shipped-in-2026/</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Five things I'm particularly proud of shipping this year.</description>
+    </item>
+
+    <item>
       <title>Monitoring your microVM</title>
       <link>https://dave.recoil.org/blog/monitoring-your-microvm/</link>
       <guid>https://dave.recoil.org/blog/monitoring-your-microvm/</guid>

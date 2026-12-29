@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dave Scott">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://dave.recoil.org/blog/shipped-in-2026/">
+<meta property="og:url" content="https://dave.recoil.org/blog/shipped-in-2026/">
+<meta property="og:title" content="Shipped in 2026 · Dave Scott">
+<meta property="og:type" content="article">
+<title>Shipped in 2026 · Dave Scott</title>
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Dave Scott's Blog">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<meta name="description" content="Five things I&#x27;m particularly proud of shipping this year.">
+<meta property="og:description" content="Five things I&#x27;m particularly proud of shipping this year.">
+
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+<a class="mark" aria-label="Dave Scott home" href="/">djs55</a>
+<a href="/software.html">Software</a>
+<a href="/blog.html" aria-current="page">Writing</a>
+<a href="/research.html">Research</a>
+<button class="theme-toggle" id="theme">Theme</button>
+</header>
+<main id="content" tabindex="-1" class="layout">
+<aside><small>On this page</small><a href="#wayland">1. Graphical Docker containers and Sandboxes</a><a href="#networking">2. 70 Gbit/s on my laptop</a><a href="#af-unix">3. Unix domain sockets across the VM boundary</a><a href="#monitor">4. A monitor for microVMs</a><a href="#cacm">5. A Decade of Docker Containers</a></aside>
+<article>
+<time>31 December 2026 · Dave Scott</time>
+<h1>Shipped in 2026</h1>
+<p>2026 has been a really interesting (and strange) year! It was great to be able to fix a bunch of old bugs
+and fill in some obviously missing features that we really couldn't afford to look at before.
+Here are five things I'm particularly pleased we shipped:</p>
+
+<h2 id="wayland">1. Graphical Docker containers and Sandboxes</h2>
+<p>I'm a terminal guy but there are always a few occasions when a UI is just better. For example
+when debugging a networking issue in a Docker container on Mac,
+I used to <code>docker run -v /host/foo:/guest/foo --net=foo tcpdump -w /guest/foo/bar.pcap</code> in a container, trigger the bug then open the capture in Wireshark on the host.
+Now I can
+<a href="/docker-compose-wireshark/">run the Wireshark UI right alongside the app in Docker Compose</a>
+and watch the packets go by as I work.
+</p>
+<p>
+  Lots of other uses are possible.
+Here’s <a href="https://lnkd.in/p/eiRzHAgR">Cody running Blender safely in a Docker Sandbox</a>
+and <a href="https://lnkd.in/p/esZr9Mrx">Matt running Claude Desktop in a Docker Sandbox</a>.</p>
+<figure>
+  <a href="mac-wireshark.png"><img src="mac-wireshark.png" width="1360" height="807" loading="lazy" alt="Wireshark’s About dialog and capture interfaces on macOS, with the docker run command in the terminal behind them."></a>
+  <figcaption>Wireshark is running in a Linux container. Wayland forwards its windows to my Mac.</figcaption>
+</figure>
+
+<h2 id="networking">2. 70 Gbit/s on my laptop</h2>
+<p>In the ten years since we shipped Docker Desktop we've iterated through
+<a href="/blog/docker-networking-v4/">four network stacks</a> (and counting). Here's what the latest one in Docker VMM
+can do on my M3 Max. That's 70 Gbit/s from the host to a container, with a single TCP stream!</p>
+<figure>
+  <img src="/blog/docker-networking-v4/iperf3.png" alt="iperf3 reporting about 70 Gbit/s in reverse mode against host.docker.internal.">
+</figure>
+
+<h2 id="af-unix">3. Unix domain sockets across the VM boundary</h2>
+<p>Unix sockets are really useful IPC mechanism for services on a machine when you don't want to expose anything on the network.
+Although sockets appear in the filesystem, the actual kernel implementation of <code>connect</code>, <code>listen</code> is not part of
+  the virtual filesystem API, and therefore not remotable to other machines. This used to be particularly annoying in Docker Desktop
+  because the Linux containers are running in a microVM, so socket sharing didn't work across <code>docker run -v</code>.
+</p>
+<p>
+Docker VMM now <a href="/blog/afunix/">forwards Unix domain sockets transparently</a>,
+so I can leave a service running on my Mac and talk to it from a Linux container.</p>
+<figure>
+  <img src="/blog/afunix/afunix-demo.gif" width="732" height="515" loading="lazy"
+    alt="Two terminals show messages passing both ways between a Mac and a Linux container over the same Unix domain socket.">
+</figure>
+
+<h2 id="monitor">4. A monitor for microVMs</h2>
+<p>AI agents are pretty good at fixing broken Linux machines. But what if the machine that's
+broken is the one running the agent? With the new <a href="/blog/monitoring-your-microvm/">Docker Sandboxes monitor</a>
+I can look at the process tree from outside the VM, pick a process that's eating CPU and get a flamegraph
+to see where the time's going.</p>
+<figure>
+  <a href="/blog/monitoring-your-microvm/monitor-getinfo.png"><img src="/blog/monitoring-your-microvm/monitor-getinfo.png" width="1360" height="813" loading="lazy" alt="Docker Monitor showing the guest process tree with Get Info highlighted in the context menu."></a>
+  <figcaption>I can right-click a process inside the microVM to inspect it from my Mac.</figcaption>
+</figure>
+<figure>
+  <a href="/blog/monitoring-your-microvm/monitor-profile.png"><img src="/blog/monitoring-your-microvm/monitor-profile.png" width="1360" height="999" loading="lazy" alt="CPU flamegraph during docker build showing docker-buildx reading files through FUSE."></a>
+  <figcaption>A five-second CPU profile of the microVM during <code>docker build</code>. Wider bars mean more time spent in that call stack.</figcaption>
+</figure>
+<figure>
+  <a href="/blog/monitoring-your-microvm/monitor-files.png"><img src="/blog/monitoring-your-microvm/monitor-files.png" width="1360" height="1057" loading="lazy" alt="Storage view with a treemap of the overlay filesystem dominated by the bin directory."></a>
+  <figcaption>Where did my disk space go? The biggest rectangle here is <code>/bin</code>.</figcaption>
+</figure>
+
+<h2 id="cacm">5. A Decade of Docker Containers</h2>
+<p>Anil Madhavapeddy, Justin Cormack and I wrote
+<a href="https://cacm.acm.org/research/a-decade-of-docker-containers/">A Decade of Docker Containers</a>
+last year. It came out online in February, in the March 2026 issue of <em>Communications of the ACM</em>.</p>
+<p>We got through ten years of Docker history only for the bit at the end about the developer
+workflow (which felt quite futuristic at the time) to feel out of date already! Rather than the AI being in
+the inner loop alongside <code>docker build</code>, for most of 2026 it was the AI itself that was managing
+the inner loop and running <code>docker</code> on my behalf.</p>
+<figure>
+  <a href="https://cacm.acm.org/research/a-decade-of-docker-containers/"><img src="/carousel/2026-cacm.png" width="290" loading="lazy" alt="A Decade of Docker Containers in Communications of the ACM"></a>
+</figure>
+
+</article>
+</main>
+<footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
+</body>
+</html>
