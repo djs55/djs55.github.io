@@ -58,6 +58,8 @@ def page(title, body, url, current='', head=''):
 
 
 def article(post, body):
+    if 'data-copy=' in body:
+        body += '\n<script src="/copy.js" defer></script>'
     contents = []
     ids = set()
 

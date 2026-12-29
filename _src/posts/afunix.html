@@ -68,11 +68,11 @@ summary = "Unix domain sockets, the best kind of sockets. Now Docker VMM makes t
       </p>
       <p>In one terminal on your Mac, start a listener on a socket in a directory you can share with containers.
         macOS ships a BSD <code>nc</code> which supports <code>-U</code>:</p>
-      <pre><code>mkdir -p /tmp/afunix
+      <pre data-copy="command"><code>mkdir -p /tmp/afunix
 nc -lU /tmp/afunix/hello.sock</code></pre>
 
       <p>In a second terminal, bind-mount that directory into a Linux container and connect to the socket:</p>
-      <pre><code>docker run --rm -it -v /tmp/afunix:/tmp/afunix alpine sh -c '
+      <pre data-copy="command"><code>docker run --rm -it -v /tmp/afunix:/tmp/afunix alpine sh -c '
   apk add --no-cache netcat-openbsd &amp;&amp;
   nc -U /tmp/afunix/hello.sock
 '</code></pre>
@@ -142,3 +142,10 @@ nc -lU /tmp/afunix/hello.sock</code></pre>
         a socket in a network namespace I would use something else. Not every feature turns out to be worth it.
         If you're still not convinced check out <a href="https://nvd.nist.gov/vuln/detail/cve-2020-15257">CVE-2020-15257</a>.
 </p>
+
+<h2 id="changelog">Changelog</h2>
+<ul>
+  <li><time datetime="2026-12-27">27 December 2026</time> — Revised the original draft and highlighted the result of the netcat demo.</li>
+  <li><time datetime="2026-12-28">28 December 2026</time> — Fixed the demo. Both ends of the original example ran in the same container! The new example and animation show a Linux container talking to a listener on the Mac. Added a reference to CVE-2020-15257.</li>
+  <li><time datetime="2026-12-29">29 December 2026</time> — Added copy buttons for both sets of commands.</li>
+</ul>

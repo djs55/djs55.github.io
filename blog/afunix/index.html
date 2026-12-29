@@ -27,7 +27,7 @@
 <button class="theme-toggle" id="theme">Theme</button>
 </header>
 <main id="content" tabindex="-1" class="layout">
-<aside><small>On this page</small><a href="#s0">What is an AF_UNIX socket anyway?</a><a href="#s1">But what about Windows?</a><a href="#s2">AF_UNIX and Docker containers</a><a href="#s3">Try Docker VMM with netcat</a><a href="#s4">Gotcha: OpenBSD netcat is the best</a><a href="#s5">Gotcha: take care of path length</a><a href="#s6">Gotcha: dead sockets from a previous run</a><a href="#s7">Gotcha: abstract sockets</a></aside>
+<aside><small>On this page</small><a href="#s0">What is an AF_UNIX socket anyway?</a><a href="#s1">But what about Windows?</a><a href="#s2">AF_UNIX and Docker containers</a><a href="#s3">Try Docker VMM with netcat</a><a href="#s4">Gotcha: OpenBSD netcat is the best</a><a href="#s5">Gotcha: take care of path length</a><a href="#s6">Gotcha: dead sockets from a previous run</a><a href="#s7">Gotcha: abstract sockets</a><a href="#changelog">Changelog</a></aside>
 <article>
 <time>06 December 2026 · Dave Scott</time>
 <h1>AF_UNIX: my favourite address family</h1>
@@ -97,11 +97,11 @@
       </p>
       <p>In one terminal on your Mac, start a listener on a socket in a directory you can share with containers.
         macOS ships a BSD <code>nc</code> which supports <code>-U</code>:</p>
-      <pre><code>mkdir -p /tmp/afunix
+      <pre data-copy="command"><code>mkdir -p /tmp/afunix
 nc -lU /tmp/afunix/hello.sock</code></pre>
 
       <p>In a second terminal, bind-mount that directory into a Linux container and connect to the socket:</p>
-      <pre><code>docker run --rm -it -v /tmp/afunix:/tmp/afunix alpine sh -c '
+      <pre data-copy="command"><code>docker run --rm -it -v /tmp/afunix:/tmp/afunix alpine sh -c '
   apk add --no-cache netcat-openbsd &amp;&amp;
   nc -U /tmp/afunix/hello.sock
 '</code></pre>
@@ -172,6 +172,14 @@ nc -lU /tmp/afunix/hello.sock</code></pre>
         If you're still not convinced check out <a href="https://nvd.nist.gov/vuln/detail/cve-2020-15257">CVE-2020-15257</a>.
 </p>
 
+<h2 id="changelog">Changelog</h2>
+<ul>
+  <li><time datetime="2026-12-27">27 December 2026</time> — Revised the original draft and highlighted the result of the netcat demo.</li>
+  <li><time datetime="2026-12-28">28 December 2026</time> — Fixed the demo. Both ends of the original example ran in the same container! The new example and animation show a Linux container talking to a listener on the Mac. Added a reference to CVE-2020-15257.</li>
+  <li><time datetime="2026-12-29">29 December 2026</time> — Added copy buttons for both sets of commands.</li>
+</ul>
+
+<script src="/copy.js" defer></script>
 </article>
 </main>
 <footer><a href="/">Dave Scott</a><a href="/feed.xml">RSS</a><a href="#">Back to top ↑</a></footer>
