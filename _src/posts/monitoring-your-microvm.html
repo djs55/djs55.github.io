@@ -1,0 +1,81 @@
+date = "2026-12-27"
+title = "Monitoring your microVM"
+summary = "AI agents are great at fixing broken machines. But what if the microVM running the AI is itself broken? You need Docker Sandboxes new diagnostics UI"
+---
+<p>
+AI agents are great at fixing broken Linux VMs. What do you do when you're running your AI agent
+in a microVM for safety, but your VM is broken and the AI agent itself doesn't start?
+Even if the VM isn't completely broken, what do you do if it's using far too much disk space or CPU?
+</p>
+<p>
+This is where <a href="https://www.docker.com/products/docker-sandboxes/">Docker Sandboxes'</a> new low-level diagnostics UI comes to the rescue!
+</p>
+<p>
+In Docker Sandboxes (sbx) 0.58.0 run <code>sbx diagnose monitor</code>. In
+0.57.0 use the low-level commands:
+<ul>
+<li>for Linux run <code data-copy="command">/usr/libexec/docker-docklet monitor</code></li>
+<li>for Mac run <code data-copy="command">$(find /opt/homebrew -name docker-docklet) monitor</code></li>
+<li>for Windows run (to fill in later when I have my windows laptop to hand)</li>
+</ul>
+</p>
+<p>
+The monitor will show you the state of all the &quot;docklets&quot; a.k.a. Docker Sandboxes microVMs running locally on your system.
+It's like an enhanced &quot;Activity Monitor&quot; or &quot;Task Manager&quot; which shows you what's happening
+and let's you dig deeper.
+Here are the kinds of bugs you can diagnose and fix:
+</p>
+<h2>What's using the CPU?</h2>
+<p>
+Sometimes a process spins in the microVM and this manifests as a <code>docker-docklet</code> process on the host also spinning.
+The key question is: where is the CPU going? Is it doing something expected like running a compiler or is it a bug?
+</p>
+<p>
+The monitor shows the process tree inside each VM, showing how much CPU each individual process is taking. You can see whether it's <code>cargo</code>
+or some buggy script written by the agent. You can right-click the process and introspect it (e.g. to see whether it's leaking
+file-descriptors). The process can also be terminated.
+</p>
+<figure>
+  <a href="monitor-getinfo.png"><img src="monitor-getinfo.png" width="1360" height="813" loading="lazy" alt="Docker Monitor showing the guest process tree with Get Info highlighted in the context menu."></a>
+  <figcaption>Right-click a process and choose <strong>Get Info</strong> to inspect it.</figcaption>
+</figure>
+<p>
+Sometimes it's not clear whether the CPU usage is expected or not.
+  In this case
+you can look a bit deeper by requesting a CPU profile of the whole microVM (&quot;docklet&quot;) and seeing a flamegraph:
+</p>
+<figure>
+  <a href="monitor-profile.png"><img src="monitor-profile.png" width="1360" height="999" loading="lazy" alt="CPU flamegraph during docker build showing docker-buildx reading files through FUSE."></a>
+  <figcaption>I ran <code>docker build</code> and profiled the whole microVM for five seconds. The wide stack on the left shows <code>docker-buildx</code> reading files through FUSE, probably to send the build context to BuildKit. Follow the stack upwards and you can see the hypercall into Docker VMM at the top.</figcaption>
+</figure>
+<h2>Where has my disk space gone?</h2>
+<p>
+Sometimes disk space runs low on the host and we need to delete something. Unfortunately the host cannot see inside
+the microVM filesystem: all it can see is a large (sparse) disk image file. How do you know what to delete?
+</p>
+<p>
+The monitor shows the space usage inside the microVM filesystem in a 2D map, showing what you can delete for biggest results.
+After deleting something, space is freed on the host by TRIM as usual.
+</p>
+<figure>
+  <a href="monitor-files.png"><img src="monitor-files.png" width="1360" height="1057" loading="lazy" alt="Storage view with a treemap of the overlay filesystem dominated by the bin directory."></a>
+  <figcaption>Each rectangle represents a file or directory. The larger the rectangle, the more space it takes up. This one is almost empty.</figcaption>
+</figure>
+<h2>Why is my network not working?</h2>
+<p>
+Sometimes the AI agent fails to connect to the remote model and it's hard to see why. If only the agent was working so you could ask it.
+</p>
+<p>
+To help debug, the monitor can capture all the traffic entering or leaving the VM in pcap format and hand it to Wireshark.
+</p>
+<figure>
+  <a href="monitor-capture.png"><img src="monitor-capture.png" width="1360" height="977" loading="lazy" alt="Capture Packets window showing a spike in traffic to the guest and a full 16 MB capture buffer."></a>
+  <figcaption>In this example the network is working fine, here it is downloading some Debian packages. Click <strong>Open in Wireshark</strong> to inspect the packets in the ringbuffer.</figcaption>
+</figure>
+<h2>The last UI I need to write</h2>
+<p>
+In 2027 I'm sure more and more UIs will be generated on the fly by agents. Rather than one complex UI for everyone we can have
+much simpler UIs customized for individual users probably with a (voice) escape hatch to add new features
+(&quot;hey, could you add something so I can resize the photo?&quot;).
+In this world the only UI I'll need to prepare in advance is the diagnostic UI to fix the AI when it's broken!
+</p>

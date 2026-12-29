@@ -8,6 +8,14 @@
     <atom:link href="https://dave.recoil.org/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
+      <title>Monitoring your microVM</title>
+      <link>https://dave.recoil.org/blog/monitoring-your-microvm/</link>
+      <guid>https://dave.recoil.org/blog/monitoring-your-microvm/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI agents are great at fixing broken machines. But what if the microVM running the AI is itself broken? You need Docker Sandboxes new diagnostics UI</description>
+    </item>
+
+    <item>
       <title>AF_UNIX: my favourite address family</title>
       <link>https://dave.recoil.org/blog/afunix/</link>
       <guid>https://dave.recoil.org/blog/afunix/</guid>
