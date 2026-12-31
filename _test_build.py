@@ -37,7 +37,7 @@ summary = "A <strong>short</strong> summary."
         pages = build.build()
         items = ElementTree.fromstring(pages['feed.xml']).findall('channel/item')
         self.assertEqual(len(items), pages['blog.html'].count('class="entry"'))
-        self.assertEqual(pages['index.html'].split('id="writing"')[1].split('</section>')[0].count('class="row"'), 5)
+        self.assertEqual(pages['index.html'].split('id="writing"')[1].split('</section>')[0].count('class="row"'), 6)
         self.assertEqual(len(items), len({item.findtext('guid') for item in items}))
         for name, html in pages.items():
             if name.endswith('.html'):
