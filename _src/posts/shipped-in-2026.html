@@ -3,7 +3,7 @@ title = "Shipped in 2026"
 summary = "Five things I'm particularly proud of shipping this year."
 ---
 <p>2026 has been a really interesting (and strange) year! It was great to be able to fix a bunch of old bugs
-and fill in some obviously missing features that we really couldn't afford to look at before.
+and add some obviously missing things that we really couldn't afford to look at before.
 Here are five things I'm particularly pleased we shipped:</p>
 
 <h2 id="wayland">1. Graphical Docker containers and Sandboxes</h2>
@@ -33,9 +33,11 @@ can do on my M3 Max. That's 70 Gbit/s from the host to a container, with a singl
 
 <h2 id="af-unix">3. Unix domain sockets across the VM boundary</h2>
 <p>Unix sockets are really useful IPC mechanism for services on a machine when you don't want to expose anything on the network.
-Although sockets appear in the filesystem, the actual kernel implementation of <code>connect</code>, <code>listen</code> is not part of
+Although bound sockets appear in the filesystem and you can see them with <code>ls</code>, the actual kernel implementation of <code>connect</code>, <code>listen</code> is not part of
   the virtual filesystem API, and therefore not remotable to other machines. This used to be particularly annoying in Docker Desktop
-  because the Linux containers are running in a microVM, so socket sharing didn't work across <code>docker run -v</code>.
+  because the Linux containers are running in a
+  <a href="/docker-has-always-used-microvms/">microVM</a>, so socket sharing didn't work across <code>docker run -v</code>,
+  see the <a href="https://github.com/docker/for-mac/issues/483">original issue from 2016</a>.
 </p>
 <p>
 Docker VMM now <a href="/blog/afunix/">forwards Unix domain sockets transparently</a>,
@@ -64,13 +66,14 @@ to see where the time's going.</p>
 </figure>
 
 <h2 id="cacm">5. A Decade of Docker Containers</h2>
-<p>Anil Madhavapeddy, Justin Cormack and I wrote
+<p>Anil, Justin and I wrote
 <a href="https://cacm.acm.org/research/a-decade-of-docker-containers/">A Decade of Docker Containers</a>
-last year. It came out online in February, in the March 2026 issue of <em>Communications of the ACM</em>.</p>
-<p>We got through ten years of Docker history only for the bit at the end about the developer
-workflow (which felt quite futuristic at the time) to feel out of date already! Rather than the AI being in
-the inner loop alongside <code>docker build</code>, for most of 2026 it was the AI itself that was managing
-the inner loop and running <code>docker</code> on my behalf.</p>
+last year. It came out online in February, in the March 2026 issue of <em>Communications of the ACM</em>.
+We covered 10 years of the evolution of Docker and Docker Desktop including some predications at the end
+about likely future developer workflows. Looking back we weren't thinking big enough about AI; we envisaged
+  AI being in
+the inner loop alongside <code>docker build</code>. However in practice for most of 2026 it was the AI itself that was managing
+the inner loop and running <code>docker</code> on our behalf.</p>
 <figure>
   <a href="https://cacm.acm.org/research/a-decade-of-docker-containers/"><img src="/carousel/2026-cacm.png" width="290" loading="lazy" alt="A Decade of Docker Containers in Communications of the ACM"></a>
 </figure>

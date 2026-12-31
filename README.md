@@ -37,7 +37,7 @@ file and reference them relative to the public page. Set `url` to preserve
 an older public path. This URL is also the RSS identifier.
 
 Every post appears in the archive and feed, including future-dated posts.
-Keep drafts on a separate branch. The five newest entries appear on the
+Keep drafts on a separate branch. The six newest entries appear on the
 homepage. The build never deletes files. When removing or renaming an article,
 remove its previous output separately.
 
