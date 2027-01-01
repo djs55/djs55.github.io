@@ -216,6 +216,25 @@ html.boot-sync body { animation: boot-sync .28s steps(4) 1; }
       <section class="zz-year left" id="y2026" data-year="2026">
         <div class="zz-node">2026</div>
         <div class="zz-card terminal-card"><header>microVMs <b>and</b> containers</header><div>
+          <article data-tags="vms networking storage"><h3><span class="date">2026-12:</span> A monitor for Docker Sandboxes</h3><p class="meta"><span class="tag tag-vms">VMs &amp; platforms</span><span class="tag tag-networking">networking</span><span class="tag tag-storage">storage</span></p><p>
+                What if the microVM is so broken that the agent can't start? We built a monitor
+                so I can inspect processes, profile CPU usage, track down disk usage and capture
+                packets from outside the VM.
+              </p><p class="links"><a class="lk lk-link" href="/blog/monitoring-your-microvm/" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>Monitoring your microVM</a><a class="lk lk-link" href="/blog/shipped-in-2026/" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>Shipped in 2026</a></p></article>
+          <article data-tags="vms files networking"><h3><span class="date">2026-12:</span> Unix domain sockets across the VM boundary</h3><p class="meta"><span class="tag tag-vms">VMs &amp; platforms</span><span class="tag tag-files">file sharing</span><span class="tag tag-networking">networking</span></p><p>
+                Sharing a directory with a container used to make the socket visible to
+                <code>ls</code> but useless to <code>connect</code>. Docker VMM now forwards
+                the connection so a Linux container can talk to a service on my Mac.
+              </p><p class="links"><a class="lk lk-link" href="/blog/afunix/" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>AF_UNIX and a netcat demo</a><a class="lk lk-issue" href="https://github.com/docker/for-mac/issues/483" title="issue comment"><svg aria-hidden="true"><use href="#i-issue"/></svg>original issue from 2016</a></p></article>
+          <article data-tags="networking vms"><h3><span class="date">2026-12:</span> Docker Desktop's fourth network stack</h3><p class="meta"><span class="tag tag-networking">networking</span><span class="tag tag-vms">VMs &amp; platforms</span></p><p>
+                Ten years after the first Docker Desktop beta, I measured 70 Gbit/s from
+                the host to a container on my M3 Max with Docker VMM. That's one TCP stream!
+              </p><p class="links"><a class="lk lk-link" href="/blog/docker-networking-v4/" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>four network stacks and the iperf3 results</a></p></article>
+          <article data-tags="vms networking"><h3><span class="date">2026-08:</span> Linux windows on my Mac</h3><p class="meta"><span class="tag tag-vms">VMs &amp; platforms</span><span class="tag tag-networking">networking</span></p><p>
+                We used Wayland to forward windows from containers and Docker Sandboxes to the host.
+                Now I can run Wireshark alongside a Docker Compose service and watch the packets
+                go by without copying capture files out of the VM.
+              </p><p class="links"><a class="lk lk-link" href="/docker-compose-wireshark/" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>Wireshark in Docker Compose</a><a class="lk lk-link" href="https://lnkd.in/p/eiRzHAgR" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>Cody running Blender</a><a class="lk lk-link" href="https://lnkd.in/p/esZr9Mrx" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>Matt running Claude Desktop</a></p></article>
           <article data-tags="writing"><h3><span class="date">2026-03:</span> A Decade of Docker Containers (CACM cover article)</h3><p class="meta"><span class="tag tag-writing">papers &amp; talks</span></p><figure class="thumbnail">
                 <a href="https://cacm.acm.org/research/a-decade-of-docker-containers/"><img src="/carousel/2026-cacm.png" alt="Communications of the ACM cover for A Decade of Docker Containers" width="581" height="778" loading="lazy" decoding="async"></a>
               </figure><p>
@@ -224,13 +243,10 @@ html.boot-sync body { animation: boot-sync .28s steps(4) 1; }
                 got from Linux to Mac and Windows, the systems research underneath it, and where things are
                 heading with coding agents. The ACM made a nice video and cover art!
               </p><p class="links"><a class="lk lk-paper" href="https://cacm.acm.org/research/a-decade-of-docker-containers/" title="paper"><svg aria-hidden="true"><use href="#i-paper"/></svg>article</a><a class="lk lk-paper" href="https://doi.org/10.1145/3761803" title="paper"><svg aria-hidden="true"><use href="#i-paper"/></svg>doi</a><a class="lk lk-news" href="https://anil.recoil.org/notes/cacm-docker-cover" title="news"><svg aria-hidden="true"><use href="#i-news"/></svg>the cover</a><a class="lk lk-news" href="https://www.cst.cam.ac.uk/news/celebrating-decade-docker-containers" title="news"><svg aria-hidden="true"><use href="#i-news"/></svg>Cambridge news</a></p></article>
-          <article data-tags="networking vms"><h3>MicroVMs for Docker Sandboxes</h3><p class="meta"><span class="tag tag-networking">networking</span><span class="tag tag-vms">VMs &amp; platforms</span></p><p>
-                Agents need to run somewhere where access to the outside is carefully controlled
-                i.e. a &quot;sandbox&quot;.
-                The unikernel derived VMM tech used in Docker Desktop is now also the isolation layer in
-                Docker Sandboxes, now enhanced with ultra-fast networking and support for running GUIs safely
-                inside the VMs.
-              </p><p class="links"><a class="lk lk-post" href="https://www.docker.com/blog/why-microvms-the-architecture-behind-docker-sandboxes/" title="article"><svg aria-hidden="true"><use href="#i-post"/></svg>why microVMs? from Srini and Craig</a><a class="lk lk-link" href="https://lnkd.in/p/eiRzHAgR" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>an example safe GUI from Cody</a></p></article>
+          <article data-tags="vms"><h3>MicroVMs for Docker Sandboxes</h3><p class="meta"><span class="tag tag-vms">VMs &amp; platforms</span></p><p>
+                Docker Sandboxes uses the same unikernel-derived VMM as Docker Desktop.
+                Each agent gets its own microVM so we can control what it can access on the host.
+              </p><p class="links"><a class="lk lk-post" href="https://www.docker.com/blog/why-microvms-the-architecture-behind-docker-sandboxes/" title="article"><svg aria-hidden="true"><use href="#i-post"/></svg>why microVMs? from Srini and Craig</a><a class="lk lk-link" href="/docker-has-always-used-microvms/" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>Docker has always used microVMs</a><a class="lk lk-link" href="/blogs/sandboxes-in-space.html" title="link"><svg aria-hidden="true"><use href="#i-link"/></svg>Sandboxes in space</a></p></article>
           <article data-tags="networking writing"><h3>Publication of the Year</h3><p class="meta"><span class="tag tag-networking">networking</span><span class="tag tag-writing">papers &amp; talks</span></p><p>
                 Our ICFP networking paper (see 2025) won the Cambridge Computer Lab Ring's
                 Publication of the Year award.
